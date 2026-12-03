@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noxis IPTV — плеер для Android TV и ТВ-боксов</title>
+  <meta name="description" content="Noxis IPTV — бесплатный плеер для Android TV и ТВ-боксов. HLS, MPEG-TS, UDP и RTSP, программа передач, архив, избранное, настройка пульта и автообновление.">
+  <meta name="theme-color" content="#14172e">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noxis IPTV — плеер для Android TV и ТВ-боксов">
+  <meta property="og:description" content="Бесплатный плеер для Android TV и ТВ-боксов: HLS, MPEG-TS, UDP и RTSP, программа передач, архив, избранное и настройка пульта.">
+  <meta property="og:url" content="https://ronis759.github.io/Noxis-IPTV-WEB/">
+  <meta property="og:image" content="https://ronis759.github.io/Noxis-IPTV-WEB/assets/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="canonical" href="https://ronis759.github.io/Noxis-IPTV-WEB/">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Noxis IPTV",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Android 5.0+",
+    "description": "Бесплатный плеер для Android TV и ТВ-боксов: HLS, MPEG-TS, UDP и RTSP, программа передач, архив, избранное и настройка пульта.",
+    "url": "https://ronis759.github.io/Noxis-IPTV-WEB/",
+    "downloadUrl": "https://github.com/Ronis759/Noxis-IPTV/releases/latest",
+    "softwareVersion": "latest",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+    "license": "https://github.com/Ronis759/Noxis-IPTV/blob/main/LICENSE"
+  }
+  </script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Noxis IPTV — на главную">
+      <img src="assets/icon.png" alt="" width="44" height="44">
+      <span class="brand-text">NOXIS <b>IPTV</b></span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#look">Интерфейс</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">Вопросы</a>
+      <a class="btn btn-small btn-accent" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Скачать APK
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="container hero-inner">
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Бесплатно · Android 5+ · Открытый код</p>
+        <h1>Ваш плеер для <span class="accent">IPTV</span><br>на большом экране</h1>
+        <p class="lead">
+          Noxis IPTV — нативное приложение для Android TV и ТВ-боксов.
+          Подключайте до 10 плейлистов, смотрите программу передач и архив,
+          настраивайте пульт под себя.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-accent btn-large" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Скачать APK
+          </a>
+          <a class="btn btn-ghost btn-large" href="#install">Как установить</a>
+        </div>
+        <p class="hero-note">Свежая версия — на странице Releases. Установка занимает пару минут.</p>
+
+        <ul class="hero-badges" aria-label="Ключевые возможности">
+          <li>До 10 плейлистов</li>
+          <li>Архив и программа передач</li>
+          <li>Автообновление</li>
+        </ul>
+      </div>
+
+      <!-- Макет ТВ-экрана -->
+      <div class="hero-visual">
+        <div class="tv" aria-hidden="true">
+          <div class="tv-screen">
+            <div class="tv-wallpaper" aria-hidden="true"></div>
+
+            <div class="tv-sidebar" aria-hidden="true">
+              <span class="side-icon">⌕</span>
+              <span class="side-icon">☆</span>
+              <span class="side-icon active">↺</span>
+              <span class="side-icon">☰</span>
+              <span class="side-icon">⚙</span>
+            </div>
+
+            <div class="osd">
+              <div class="osd-top">
+                <span class="osd-logo">К</span>
+                <div class="osd-title">
+                  <span class="osd-num">12</span>
+                  <span class="osd-name">Кино HD</span>
+                </div>
+              </div>
+              <p class="osd-now">Художественный фильм · 1 серия</p>
+              <div class="osd-bar"><span style="width: 62%"></span></div>
+              <div class="osd-meta">
+                <span>ещё 38 мин</span>
+                <span class="osd-next">Далее: Вечерний сеанс</span>
+              </div>
+            </div>
+
+            <div class="tv-hint" aria-hidden="true">OK — список каналов</div>
+          </div>
+        </div>
+        <p class="mock-caption">Макет интерфейса. В приложении — на реальном экране.</p>
+      </div>
+
+    </div>
+
+    <div class="stripe" aria-hidden="true"></div>
+  </section>
+
+  <!-- ======================= FEATURES ======================= -->
+  <section class="section" id="features">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-kicker">Возможности</p>
+        <h2>Всё, что нужно для просмотра</h2>
+        <p class="section-sub">Без рекламы, регистрации и подписок. Только плеер и ваши плейлисты.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3>До 10 плейлистов</h3>
+          <p>Загружайте M3U из файла или по ссылке. Каждый источник — отдельная сворачиваемая группа, а избранное и история общие.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Программа и архив</h3>
+          <p>Телепрограмма каналов, архив передач и перемотка. Позиция просмотра запоминается, чтобы продолжить с того же места.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5 13 3l1.5 3.2 3.4.7-.6 3.4 2.3 2.6-2.7 2.2.1 3.5-3.5.2L11.4 21 9 18.8l-3.4.4-.6-3.4L2.5 13l2.4-2.5L4.3 7l3.4-.4L11 4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Избранное и история</h3>
+          <p>Отмечайте каналы звёздочкой, скрывайте ненужные группы. Последние 30 каналов всегда под рукой.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Свой пульт</h3>
+          <p>Назначьте действия на стрелки, цветные кнопки, Меню и Info. Интерфейс подстраивается под ваш пульт.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+          <h3>Шесть тем и настройка шрифта</h3>
+          <p>Бирюзовая, синяя, янтарная, фиолетовая, красная и контрастная схема. Размер шрифта и затемнение подложки — по вкусу.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Резервная копия</h3>
+          <p>Сохраняйте настройки в файл или по ссылке и переносите на новый бокс за пару шагов.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Автообновление</h3>
+          <p>Приложение само проверяет новые версии на GitHub и сверяет подпись файла перед установкой.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17V7m4 10V4m4 13v-6m4 6V9m4 8V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+          <h3>Устойчивый поток</h3>
+          <p>HLS, MPEG-TS, HTTP(S), UDP-мультикаст и RTSP. При обрыве — до пяти попыток переподключения автоматически.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LOOK ======================= -->
+  <section class="section section-alt" id="look">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-kicker">Интерфейс</p>
+        <h2>Понятно с пульта</h2>
+        <p class="section-sub">Крупные строки, читаемая плашка канала и навигация, к которой не нужно привыкать.</p>
+      </header>
+
+      <div class="look-grid">
+
+        <!-- Список каналов -->
+        <figure class="shot">
+          <div class="shot-frame" aria-hidden="true">
+            <div class="panel">
+              <div class="panel-head">
+                <span class="panel-title">Все каналы</span>
+                <span class="panel-count">128</span>
+              </div>
+              <ul class="ch-list" role="list">
+                <li class="ch-row playing">
+                  <span class="ch-logo" style="--c:#e8404f">П</span>
+                  <span class="ch-info"><b>Первый HD</b><small>Новости · ещё 12 мин</small></span>
+                  <span class="ch-mark">▶</span>
+                </li>
+                <li class="ch-row">
+                  <span class="ch-logo" style="--c:#3b82f6">К</span>
+                  <span class="ch-info"><b>Кино HD</b><small>Художественный фильм · ещё 38 мин</small></span>
+                  <span class="ch-mark star">★</span>
+                </li>
+                <li class="ch-row selected">
+                  <span class="ch-logo" style="--c:#1e9e6a">С</span>
+                  <span class="ch-info"><b>Спорт 1</b><small>Матч дня · ещё 54 мин</small></span>
+                  <span class="ch-mark star">★</span>
+                </li>
+                <li class="ch-row">
+                  <span class="ch-logo" style="--c:#f59e0b">М</span>
+                  <span class="ch-info"><b>Музыка</b><small>Хиты недели · ещё 8 мин</small></span>
+                  <span class="ch-mark"></span>
+                </li>
+                <li class="ch-row">
+                  <span class="ch-logo" style="--c:#764ba2">Д</span>
+                  <span class="ch-info"><b>Детский</b><small>Мультсериал · ещё 21 мин</small></span>
+                  <span class="ch-mark"></span>
+                </li>
+              </ul>
+              <div class="panel-foot"><span>↑ ↓ выбрать</span><span>OK открыть</span><span>Назад закрыть</span></div>
+            </div>
+          </div>
+          <figcaption>Список каналов с текущей передачей и полосой прогресса</figcaption>
+        </figure>
+
+        <!-- Настройки -->
+        <figure class="shot">
+          <div class="shot-frame" aria-hidden="true">
+            <div class="panel panel-settings">
+              <div class="panel-head">
+                <span class="panel-title">Настройки</span>
+                <span class="panel-count">Оформление</span>
+              </div>
+              <div class="set-row">
+                <span>Цветовая схема</span>
+                <span class="themes" aria-label="Темы">
+                  <i style="--c:#4ed0b4" class="on"></i>
+                  <i style="--c:#3b82f6"></i>
+                  <i style="--c:#f6c343"></i>
+                  <i style="--c:#a855f7"></i>
+                  <i style="--c:#e8404f"></i>
+                  <i style="--c:#ffe600; --bg:#000"></i>
+                </span>
+              </div>
+              <div class="set-row">
+                <span>Размер шрифта</span>
+                <span class="value">110 %</span>
+              </div>
+              <div class="set-row">
+                <span>Затемнение подложки</span>
+                <span class="value">50 %</span>
+              </div>
+              <div class="set-row">
+                <span>Язык</span>
+                <span class="value">Автоматически</span>
+              </div>
+              <div class="set-divider"></div>
+              <div class="set-row">
+                <span>Резервная копия</span>
+                <span class="value">Сохранить в файл</span>
+              </div>
+              <div class="set-row">
+                <span>Проверить обновления</span>
+                <span class="value ok">Установлена последняя</span>
+              </div>
+              <div class="panel-foot"><span>OK изменить</span><span>◄ ► точнее</span></div>
+            </div>
+          </div>
+          <figcaption>Настройки применяются сразу — кнопки «Сохранить» нет</figcaption>
+        </figure>
+
+      </div>
+      <p class="mock-caption centered">Макеты интерфейса. Внешний вид в приложении может немного отличаться.</p>
+    </div>
+  </section>
+
+  <!-- ======================= INSTALL ======================= -->
+  <section class="section" id="install">
+    <div class="container">
+      <header class="section-head">
+        <p class="section-kicker">Установка</p>
+        <h2>Три шага — и смотрим</h2>
+        <p class="section-sub">Нужен Android TV, ТВ-бокс или телефон с Android 5.0 и новее.</p>
+      </header>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h3>Скачайте APK</h3>
+          <p>Откройте <a href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">Releases</a> и скачайте файл <code>app-release.apk</code> — на боксе или на компьютере, чтобы потом перенести на флешке.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h3>Разрешите установку</h3>
+          <p>Откройте файл и подтвердите установку. Система спросит разрешение на установку из неизвестных источников — включите его для файлового менеджера или браузера.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h3>Добавьте плейлист</h3>
+          <p>В приложении: <b>Настройки → Источник</b>. Выберите файл M3U, вставьте ссылку на плейлист или укажите сервер из списка. Выбор запомнится.</p>
+        </li>
+      </ol>
+
+      <div class="notice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <p><b>Noxis IPTV — только плеер.</b> В нём нет каналов и плейлистов. Плейлист предоставляет ваш провайдер, а за право использовать контент отвечаете вы.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section section-alt" id="faq">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <p class="section-kicker">Вопросы</p>
+        <h2>Коротко о главном</h2>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>Приложение бесплатное?</summary>
+          <p>Да. Noxis IPTV распространяется бесплатно по лицензии MIT, без рекламы, регистрации и подписок.</p>
+        </details>
+
+        <details>
+          <summary>Где взять плейлист?</summary>
+          <p>У вашего IPTV-провайдера. Обычно это файл <code>.m3u</code> или ссылка на него. Приложение не содержит каналов и не предоставляет доступ к ним.</p>
+        </details>
+
+        <details>
+          <summary>На чём работает?</summary>
+          <p>На Android 5.0 и новее: ТВ-боксы, Android TV, телевизоры с Android и телефоны. Интерфейс рассчитан на управление пультом, но работает и сенсором.</p>
+        </details>
+
+        <details>
+          <summary>Какие форматы поддерживаются?</summary>
+          <p>HTTP и HTTPS, HLS, MPEG-TS, UDP-мультикаст (<code>udp://</code>) и RTSP. Кодировка плейлистов определяется автоматически.</p>
+        </details>
+
+        <details>
+          <summary>Как обновлять приложение?</summary>
+          <p>Автоматически: при запуске приложение проверяет новый релиз на GitHub и предлагает обновление. Перед установкой файл сверяется по SHA-256.</p>
+        </details>
+
+        <details>
+          <summary>Пульт работает нестандартно. Что делать?</summary>
+          <p>Откройте <b>Настройки → Кнопки пульта</b> и назначьте действия на стрелки, цветные кнопки, Меню, Info и другие клавиши. Настройку можно сбросить.</p>
+        </details>
+
+        <details>
+          <summary>Можно перенести настройки на другой бокс?</summary>
+          <p>Да. <b>Настройки → Резервная копия</b>: сохраните файл или ссылку и восстановите на новом устройстве. В копию входят избранное, порядок каналов, темы и назначения кнопок.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CTA ======================= -->
+  <section class="cta">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="container cta-inner">
+      <img src="assets/icon.png" alt="" width="72" height="72" class="cta-icon">
+      <div>
+        <h2>Готовы попробовать?</h2>
+        <p>Скачайте свежую версию и подключите свой плейлист.</p>
+      </div>
+      <a class="btn btn-accent btn-large" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Скачать APK
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="assets/icon.png" alt="" width="36" height="36">
+      <div>
+        <span class="brand-text">NOXIS <b>IPTV</b></span>
+        <p>Плеер для Android TV и ТВ-боксов</p>
+      </div>
+    </div>
+
+    <nav class="footer-links" aria-label="Ссылки в подвале">
+      <a href="https://github.com/Ronis759/Noxis-IPTV" target="_blank" rel="noopener">Исходный код</a>
+      <a href="https://github.com/Ronis759/Noxis-IPTV/releases" target="_blank" rel="noopener">Все версии</a>
+      <a href="https://github.com/Ronis759/Noxis-IPTV/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Noxis IPTV</p>
+    <p>Приложение не содержит каналов и плейлистов.</p>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
