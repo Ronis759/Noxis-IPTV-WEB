@@ -49,6 +49,56 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  // Яндекс Метрика — загружается только после согласия посетителя
+  var CONSENT_KEY = "noxis-cookie-consent";
+  var COUNTER_ID = 114863114;
+  var metrikaLoaded = false;
+
+  function loadMetrika() {
+    if (metrikaLoaded || !COUNTER_ID) return;
+    metrikaLoaded = true;
+
+    (function (m, e, t, r, i) {
+      m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+      m[i].l = 1 * new Date();
+      for (var j = 0; j < e.scripts.length; j++) {
+        if (e.scripts[j].src === r) return;
+      }
+      var k = e.createElement(t);
+      var a = e.getElementsByTagName(t)[0];
+      k.async = 1;
+      k.src = r;
+      a.parentNode.insertBefore(k, a);
+    })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + COUNTER_ID, "ym");
+
+    window.ym(COUNTER_ID, "init", {
+      clickmap: true,
+      trackLinks: true,
+      accurateTrackBounce: true
+    });
+  }
+
+  var cookieBar = document.getElementById("cookie-bar");
+  var consent = null;
+  try { consent = localStorage.getItem(CONSENT_KEY); } catch (e) { /* приватный режим */ }
+
+  if (consent === "accepted") {
+    loadMetrika();
+  } else if (consent !== "declined" && cookieBar) {
+    cookieBar.hidden = false;
+  }
+
+  if (cookieBar) {
+    cookieBar.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-cookie]");
+      if (!button) return;
+      var choice = button.getAttribute("data-cookie");
+      try { localStorage.setItem(CONSENT_KEY, choice); } catch (e) { /* приватный режим */ }
+      if (choice === "accepted") loadMetrika();
+      cookieBar.hidden = true;
+    });
+  }
+
   // Лайтбокс для скриншотов
   var shotLinks = Array.prototype.slice.call(document.querySelectorAll(".shot-link"));
   var lightbox = document.getElementById("lightbox");
