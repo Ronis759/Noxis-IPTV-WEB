@@ -30,6 +30,12 @@
     "url": "https://ronis759.github.io/Noxis-IPTV-WEB/",
     "downloadUrl": "https://github.com/Ronis759/Noxis-IPTV/releases/latest",
     "softwareVersion": "latest",
+    "screenshot": [
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/channels-list.jpg",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/archive-epg.jpg",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/channel-osd.jpg",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/settings.png"
+    ],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
     "license": "https://github.com/Ronis759/Noxis-IPTV/blob/main/LICENSE"
   }
@@ -97,38 +103,13 @@
 
       <!-- Макет ТВ-экрана -->
       <div class="hero-visual">
-        <div class="tv" aria-hidden="true">
+        <div class="tv">
           <div class="tv-screen">
-            <div class="tv-wallpaper" aria-hidden="true"></div>
-
-            <div class="tv-sidebar" aria-hidden="true">
-              <span class="side-icon">⌕</span>
-              <span class="side-icon">☆</span>
-              <span class="side-icon active">↺</span>
-              <span class="side-icon">☰</span>
-              <span class="side-icon">⚙</span>
-            </div>
-
-            <div class="osd">
-              <div class="osd-top">
-                <span class="osd-logo">К</span>
-                <div class="osd-title">
-                  <span class="osd-num">12</span>
-                  <span class="osd-name">Кино HD</span>
-                </div>
-              </div>
-              <p class="osd-now">Художественный фильм · 1 серия</p>
-              <div class="osd-bar"><span style="width: 62%"></span></div>
-              <div class="osd-meta">
-                <span>ещё 38 мин</span>
-                <span class="osd-next">Далее: Вечерний сеанс</span>
-              </div>
-            </div>
-
-            <div class="tv-hint" aria-hidden="true">OK — список каналов</div>
+            <img class="tv-shot" src="assets/screenshots/channels-list.jpg" width="1600" height="900"
+                 alt="Noxis IPTV: список каналов с логотипами, телепрограммой и полосой прогресса поверх трансляции">
           </div>
         </div>
-        <p class="mock-caption">Макет интерфейса. В приложении — на реальном экране.</p>
+        <p class="mock-caption">Реальный скриншот приложения — список каналов.</p>
       </div>
 
     </div>
@@ -222,97 +203,62 @@
         <p class="section-sub">Крупные строки, читаемая плашка канала и навигация, к которой не нужно привыкать.</p>
       </header>
 
-      <div class="look-grid">
+      <div class="gallery">
 
-        <!-- Список каналов -->
-        <figure class="shot">
-          <div class="shot-frame" aria-hidden="true">
-            <div class="panel">
-              <div class="panel-head">
-                <span class="panel-title">Все каналы</span>
-                <span class="panel-count">128</span>
-              </div>
-              <ul class="ch-list" role="list">
-                <li class="ch-row playing">
-                  <span class="ch-logo" style="--c:#e8404f">П</span>
-                  <span class="ch-info"><b>Первый HD</b><small>Новости · ещё 12 мин</small></span>
-                  <span class="ch-mark">▶</span>
-                </li>
-                <li class="ch-row">
-                  <span class="ch-logo" style="--c:#3b82f6">К</span>
-                  <span class="ch-info"><b>Кино HD</b><small>Художественный фильм · ещё 38 мин</small></span>
-                  <span class="ch-mark star">★</span>
-                </li>
-                <li class="ch-row selected">
-                  <span class="ch-logo" style="--c:#1e9e6a">С</span>
-                  <span class="ch-info"><b>Спорт 1</b><small>Матч дня · ещё 54 мин</small></span>
-                  <span class="ch-mark star">★</span>
-                </li>
-                <li class="ch-row">
-                  <span class="ch-logo" style="--c:#f59e0b">М</span>
-                  <span class="ch-info"><b>Музыка</b><small>Хиты недели · ещё 8 мин</small></span>
-                  <span class="ch-mark"></span>
-                </li>
-                <li class="ch-row">
-                  <span class="ch-logo" style="--c:#764ba2">Д</span>
-                  <span class="ch-info"><b>Детский</b><small>Мультсериал · ещё 21 мин</small></span>
-                  <span class="ch-mark"></span>
-                </li>
-              </ul>
-              <div class="panel-foot"><span>↑ ↓ выбрать</span><span>OK открыть</span><span>Назад закрыть</span></div>
-            </div>
-          </div>
-          <figcaption>Список каналов с текущей передачей и полосой прогресса</figcaption>
+        <figure class="shot-card">
+          <a class="shot-link" href="assets/screenshots/channels-list.jpg" data-title="Список каналов"
+             data-caption="Логотипы, текущая передача, полоса прогресса, избранное и отметка играющего канала.">
+            <img src="assets/screenshots/channels-list.jpg" width="1598" height="899" loading="lazy"
+                 alt="Список каналов Noxis IPTV поверх трансляции: логотипы, названия передач и полоса прогресса">
+            <span class="shot-zoom" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption>
+            <b>Список каналов</b>
+            <span>Программа и прогресс в каждой строке</span>
+          </figcaption>
         </figure>
 
-        <!-- Настройки -->
-        <figure class="shot">
-          <div class="shot-frame" aria-hidden="true">
-            <div class="panel panel-settings">
-              <div class="panel-head">
-                <span class="panel-title">Настройки</span>
-                <span class="panel-count">Оформление</span>
-              </div>
-              <div class="set-row">
-                <span>Цветовая схема</span>
-                <span class="themes" aria-label="Темы">
-                  <i style="--c:#4ed0b4" class="on"></i>
-                  <i style="--c:#3b82f6"></i>
-                  <i style="--c:#f6c343"></i>
-                  <i style="--c:#a855f7"></i>
-                  <i style="--c:#e8404f"></i>
-                  <i style="--c:#ffe600; --bg:#000"></i>
-                </span>
-              </div>
-              <div class="set-row">
-                <span>Размер шрифта</span>
-                <span class="value">110 %</span>
-              </div>
-              <div class="set-row">
-                <span>Затемнение подложки</span>
-                <span class="value">50 %</span>
-              </div>
-              <div class="set-row">
-                <span>Язык</span>
-                <span class="value">Автоматически</span>
-              </div>
-              <div class="set-divider"></div>
-              <div class="set-row">
-                <span>Резервная копия</span>
-                <span class="value">Сохранить в файл</span>
-              </div>
-              <div class="set-row">
-                <span>Проверить обновления</span>
-                <span class="value ok">Установлена последняя</span>
-              </div>
-              <div class="panel-foot"><span>OK изменить</span><span>◄ ► точнее</span></div>
-            </div>
-          </div>
-          <figcaption>Настройки применяются сразу — кнопки «Сохранить» нет</figcaption>
+        <figure class="shot-card">
+          <a class="shot-link" href="assets/screenshots/archive-epg.jpg" data-title="Архив и телепрограмма"
+             data-caption="Слева — каналы, справа — передачи выбранного канала. Видно, что было, что идёт и что будет.">
+            <img src="assets/screenshots/archive-epg.jpg" width="1601" height="900" loading="lazy"
+                 alt="Архив и телепрограмма Noxis IPTV: список каналов и передачи выбранного канала по времени">
+            <span class="shot-zoom" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption>
+            <b>Архив и телепрограмма</b>
+            <span>Что было, что идёт и что будет</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <a class="shot-link" href="assets/screenshots/channel-osd.jpg" data-title="Плашка и описание"
+             data-caption="Номер и название канала, текущая передача, «ещё N мин», следующая передача и описание.">
+            <img src="assets/screenshots/channel-osd.jpg" width="1595" height="892" loading="lazy"
+                 alt="Плашка канала Noxis IPTV с описанием текущей передачи и следующей программой">
+            <span class="shot-zoom" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption>
+            <b>Плашка и описание</b>
+            <span>Подробности передачи поверх эфира</span>
+          </figcaption>
+        </figure>
+
+        <figure class="shot-card">
+          <a class="shot-link" href="assets/screenshots/settings.png" data-title="Настройки"
+             data-caption="Источник, обновление, воспроизведение, оформление, список каналов, пульт и резервная копия — в одном окне.">
+            <img src="assets/screenshots/settings.png" width="1595" height="894" loading="lazy"
+                 alt="Окно настроек Noxis IPTV с разделами: источник, обновление, воспроизведение, оформление, кнопки пульта">
+            <span class="shot-zoom" aria-hidden="true">⤢</span>
+          </a>
+          <figcaption>
+            <b>Настройки</b>
+            <span>Всё в одном окне, без кнопки «Сохранить»</span>
+          </figcaption>
         </figure>
 
       </div>
-      <p class="mock-caption centered">Макеты интерфейса. Внешний вид в приложении может немного отличаться.</p>
+      <p class="mock-caption centered">Реальные скриншоты приложения. Нажмите на любой, чтобы увеличить.</p>
     </div>
   </section>
 
@@ -436,6 +382,24 @@
     <p>Приложение не содержит каналов и плейлистов.</p>
   </div>
 </footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Просмотр скриншотов">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption">
+        <span id="lightbox-title"></span>
+        <span class="lightbox-count" id="lightbox-count"></span>
+      </p>
+      <button class="lightbox-close" type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav prev" type="button" aria-label="Предыдущий скриншот">‹</button>
+      <img id="lightbox-img" src="assets/screenshots/channels-list.jpg" alt="">
+      <button class="lightbox-nav next" type="button" aria-label="Следующий скриншот">›</button>
+    </div>
+    <p class="lightbox-desc" id="lightbox-desc"></p>
+  </div>
+</dialog>
 
 <script src="js/main.js"></script>
 </body>
