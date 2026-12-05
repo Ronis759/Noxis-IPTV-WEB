@@ -138,6 +138,14 @@ code {
 }
 .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); color: var(--text); }
 
+/* Заметная, но не спорящая с главной кнопкой «Скачать APK» */
+.btn-code {
+  background: rgba(255, 204, 51, 0.12);
+  border-color: rgba(255, 204, 51, 0.6);
+  color: var(--accent);
+}
+.btn-code:hover { background: rgba(255, 204, 51, 0.2); color: #ffe27a; }
+
 .btn-large { padding: 16px 30px; font-size: 1.05rem; border-radius: 16px; }
 .btn-small { padding: 9px 16px; font-size: 0.88rem; border-radius: 11px; }
 .btn-small svg { width: 16px; height: 16px; }
@@ -866,7 +874,8 @@ body.lb-open { overflow: hidden; }
   }
   .site-nav.open { display: flex; }
   .site-nav > a { padding: 13px 14px; font-size: 1rem; }
-  .site-nav > a.btn-accent { margin-left: 0; margin-top: 8px; justify-content: center; }
+  .site-nav > a.btn-accent,
+  .site-nav > a.btn-code { margin-left: 0; margin-top: 8px; justify-content: center; }
 
   .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
