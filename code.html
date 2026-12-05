@@ -280,7 +280,7 @@
     }
     setStatus(statusCode, "Проверяю код…", "");
     el("btnCheck").disabled = true;
-    fetch(apiUrl(code) + "?print=silent", { cache: "no-store" })
+    fetch(apiUrl(code), { cache: "no-store" })
       .then(function (r) {
         if (!r.ok) throw new Error("HTTP " + r.status);
         return r.json();
