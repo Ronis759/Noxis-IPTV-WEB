@@ -355,7 +355,7 @@
 
         var title = document.createElement("p");
         title.className = "link-saved__title";
-        title.textContent = "Сохранённые устройствоы";
+        title.textContent = "Сохранённые устройства";
         saved.appendChild(title);
 
         var list = document.createElement("div");
@@ -370,9 +370,16 @@
           deviceIcon.className = "link-saved__icon";
           deviceIcon.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9 21h6M12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>";
 
+          var nameWrap = document.createElement("span");
+          nameWrap.className = "link-saved__meta";
           var name = document.createElement("span");
           name.className = "link-saved__name";
           name.textContent = info.name || "Устройство";
+          var idLine = document.createElement("span");
+          idLine.className = "link-saved__id";
+          idLine.textContent = groupKey(id);
+          nameWrap.appendChild(name);
+          nameWrap.appendChild(idLine);
 
           var open = document.createElement("button");
           open.type = "button";
@@ -388,7 +395,7 @@
           forget.addEventListener("click", function () { unlink(id); });
 
           row.appendChild(deviceIcon);
-          row.appendChild(name);
+          row.appendChild(nameWrap);
           row.appendChild(open);
           row.appendChild(forget);
           list.appendChild(row);
@@ -1177,19 +1184,9 @@
 
     /* ------------------------------ Старт ------------------------------- */
 
-    var saved = Object.keys(state.devices);
-    var last = lastDevice();
-    var preferred = last && state.devices[last] ? last : (saved.length === 1 ? saved[0] : "");
-
-    if (urlCode) {
-      // QR-код важнее сохранённого устройства.
-      renderConnect("", "");
-    } else if (preferred) {
-      state.name = state.devices[preferred].name || "Устройство";
-      openDevice(preferred);
-    } else {
-      renderConnect("", "");
-    }
+    // При открытии всегда показываем список сохранённых устройств и поле кода.
+    // Устройство открывается только по кнопке «Открыть» — так список виден сразу.
+    renderConnect("", "");
   }
 
   function init() {
