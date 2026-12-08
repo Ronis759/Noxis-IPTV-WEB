@@ -3,78 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Добавить плейлист по коду — Noxis IPTV</title>
-  <meta name="description" content="Введите код с телевизора и отправьте ссылку на плейлист — он появится в Noxis IPTV сам.">
-  <meta name="theme-color" content="#14172e">
+  <title>Привязка телевизора — Noxis IPTV</title>
+  <meta name="description" content="Введите код с телевизора и управляйте плейлистами Noxis IPTV прямо из браузера.">
+  <meta name="theme-color" content="#070a16">
   <meta name="robots" content="noindex">
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=3">
   <style>
-    .code-wrap { max-width: 640px; margin-inline: auto; }
-    .code-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: clamp(20px, 4vw, 34px);
-      box-shadow: var(--shadow);
+    .link-page { padding: clamp(40px, 6vw, 76px) 0 clamp(64px, 8vw, 104px); }
+    .link-page .container-narrow { max-width: 720px; }
+    .link-page-head { text-align: center; margin-bottom: clamp(26px, 4vw, 40px); }
+    .link-page-head h1 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 12px; }
+    .link-page-head p { color: var(--muted); max-width: 54ch; margin-inline: auto; }
+    .link-page .link-card { max-width: 560px; margin-inline: auto; }
+    .link-page .link-card::after { display: none; }
+    .link-page-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 720px;
+      margin: 26px auto 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: lstep;
     }
-    .code-lead { color: var(--muted); margin-bottom: 22px; }
-    .code-field { margin-bottom: 14px; }
-    .code-field label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
-    .code-input, .code-row input {
-      width: 100%;
-      padding: 13px 15px;
+    .link-page-steps li {
+      counter-increment: lstep;
+      position: relative;
+      padding: 16px 16px 16px 46px;
+      border: 1px solid var(--line);
       border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--bg-2);
-      color: var(--text);
-      font: inherit;
-      outline: none;
-    }
-    .code-input:focus, .code-row input:focus { border-color: var(--accent); }
-    .code-input {
-      text-align: center;
-      font-size: 1.7rem;
-      font-weight: 800;
-      letter-spacing: 0.35em;
-      text-transform: uppercase;
-      padding-left: calc(15px + 0.35em);
-    }
-    .code-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: flex-start; }
-    .code-row .name { flex: 0 0 38%; }
-    .code-row .url { flex: 1 1 auto; }
-    .code-row .del {
-      flex: 0 0 auto;
-      width: 44px; height: 44px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--line);
-      background: var(--bg-3);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.84rem;
       color: var(--muted);
-      font-size: 1.1rem;
-      cursor: pointer;
+      line-height: 1.5;
     }
-    .code-row .del:hover { color: #ff8a8a; border-color: rgba(255, 138, 138, 0.5); }
-    .code-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .code-actions .btn { flex: 1 1 auto; }
-    .code-status { margin-top: 16px; color: var(--muted); min-height: 1.4em; }
-    .code-status.err { color: #ff9a9a; }
-    .code-status.ok { color: var(--teal); }
-    .code-hint { font-size: 0.86rem; color: var(--muted-2); margin-top: 18px; }
-    .code-success { text-align: center; padding: 12px 0; }
-    .code-success .big { font-size: 2.4rem; line-height: 1; margin-bottom: 12px; }
-    .code-hidden { display: none !important; }
-    .code-step { color: var(--accent); font-weight: 700; font-size: 0.86rem; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
-    .code-devices { margin-bottom: 16px; }
-    .code-devices label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
-    .code-select {
-      flex: 1 1 auto; width: 100%; padding: 12px 14px; border-radius: var(--radius-sm);
-      border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: inherit;
+    .link-page-steps li::before {
+      content: counter(lstep);
+      position: absolute;
+      left: 14px;
+      top: 16px;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 7px;
+      background: rgba(255, 204, 51, 0.14);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
     }
-    .code-row .btn { white-space: nowrap; }
-    @media (max-width: 520px) {
-      .code-row { flex-wrap: wrap; }
-      .code-row .name, .code-row .url { flex: 1 1 100%; }
+    .link-page-steps b { color: var(--text); }
+    @media (max-width: 640px) {
+      .link-page-steps { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -90,83 +72,36 @@
       <span></span><span></span><span></span>
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-      <a href="index.html">На главную</a>
+      <a href="index.html">Главная</a>
+      <a href="index.html#features">Возможности</a>
+      <a href="index.html#install">Установка</a>
       <a class="btn btn-small btn-accent" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">Скачать APK</a>
     </nav>
   </div>
 </header>
 
-<main>
-  <section class="section">
-    <div class="container">
-      <div class="code-wrap">
-        <header class="section-head" style="text-align:center">
-          <p class="section-kicker">С телефона на телевизор</p>
-          <h2>Добавить плейлист по коду</h2>
-        </header>
+<main class="link-page">
+  <div class="container container-narrow">
+    <header class="link-page-head">
+      <p class="section-kicker" style="justify-content:center">С телефона или компьютера</p>
+      <h1>Привязка телевизора</h1>
+      <p>Введите код с экрана телевизора. Дальше браузер запомнит устройство — код понадобится только после отвязки.</p>
+    </header>
 
-        <div class="code-card">
-          <!-- Шаг 1: код -->
-          <div id="stepCode">
-            <p class="code-lead">
-              На телевизоре откройте <b>Настройки → Источники → «Добавить плейлист по коду»</b>.
-              Введите показанный там код и нажмите «Продолжить».
-            </p>
-            <div class="code-field">
-              <label for="code">Код с телевизора</label>
-              <input id="code" class="code-input" type="text" inputmode="text" autocomplete="off"
-                     autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="XXXXXX">
-            </div>
-            <div class="code-actions">
-              <button id="btnCheck" class="btn btn-accent btn-large" type="button">Продолжить</button>
-            </div>
-            <p id="statusCode" class="code-status"></p>
-          </div>
-
-          <!-- Шаг 2: плейлисты -->
-          <div id="stepForm" class="code-hidden">
-            <p class="code-step">Шаг 2 — плейлисты</p>
-            <p class="code-lead">
-              Управляйте списком плейлистов телевизора. Код больше не понадобится: браузер запомнит устройство.
-              Изменения приходят на телевизор за несколько секунд (если окно кода закрыто — при запуске
-              и раз в 5 минут).
-            </p>
-            <div id="devicesBar" class="code-devices code-hidden">
-              <label for="deviceSel">Устройство</label>
-              <div class="code-row">
-                <select id="deviceSel" class="code-select"></select>
-                <button id="btnForget" class="btn btn-ghost" type="button">Забыть</button>
-              </div>
-            </div>
-            <div id="rows"></div>
-            <div class="code-actions">
-              <button id="btnAdd" class="btn btn-ghost" type="button">＋ Добавить ещё</button>
-            </div>
-            <div class="code-actions">
-              <button id="btnSend" class="btn btn-accent btn-large" type="button">Сохранить и отправить на ТВ</button>
-            </div>
-            <p id="statusForm" class="code-status"></p>
-            <p id="lastSync" class="code-hint"></p>
-            <p class="code-hint">
-              Ссылка должна начинаться с <code>http://</code> или <code>https://</code> (обычно <code>.m3u</code>).
-              В ссылке провайдера может быть личный токен — не показывайте эту страницу посторонним.
-              Локальные файлы с телевизора здесь не редактируются.
-            </p>
-          </div>
-
-          <!-- Готово -->
-          <div id="stepDone" class="code-hidden code-success">
-            <div class="big">✓</div>
-            <h3>Отправлено!</h3>
-            <p class="code-lead">Вернитесь к телевизору — плейлист появится и загрузится сам.</p>
-            <div class="code-actions">
-              <a class="btn btn-accent" href="index.html">На главную</a>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="link-card" data-noxis-link>
+      <!-- Содержимое строит js/link.js -->
     </div>
-  </section>
+
+    <ol class="link-page-steps">
+      <li>Откройте на телевизоре <b>Настройки → Источник → Добавить по коду</b>.</li>
+      <li>Введите <b>6 символов</b> в поле выше и нажмите «Привязать».</li>
+      <li>Меняйте <b>плейлисты</b> в браузере — телевизор подхватит изменения сам.</li>
+    </ol>
+
+    <p class="mock-caption centered">
+      <a href="index.html">← Вернуться на главную</a> · Приложение не содержит каналов и плейлистов.
+    </p>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -180,431 +115,18 @@
     </div>
     <nav class="footer-links" aria-label="Ссылки в подвале">
       <a href="index.html">Главная</a>
+      <a href="https://t.me/noxis_iptv" target="_blank" rel="noopener">Telegram-канал</a>
       <a href="https://github.com/Ronis759/Noxis-IPTV" target="_blank" rel="noopener">Исходный код</a>
       <a href="privacy.html">Cookie и статистика</a>
     </nav>
   </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> Noxis IPTV</p>
+    <p>Приложение не содержит каналов и плейлистов.</p>
+  </div>
 </footer>
 
-<script src="js/main.js"></script>
-<script>
-(function () {
-  "use strict";
-
-  var BASE = "https://noxis-backup-default-rtdb.europe-west1.firebasedatabase.app";
-  var TTL = 10 * 60 * 1000;
-  var ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
-  var MAX = 10;
-  var STORE = "noxis-devices";
-
-  var el = function (id) { return document.getElementById(id); };
-  var codeInput = el("code");
-  var stepCode = el("stepCode");
-  var stepForm = el("stepForm");
-  var stepDone = el("stepDone");
-  var rows = el("rows");
-  var statusCode = el("statusCode");
-  var statusForm = el("statusForm");
-  var devicesBar = el("devicesBar");
-  var deviceSel = el("deviceSel");
-  var lastSync = el("lastSync");
-  var currentDevice = "";   // ID привязанного устройства; пусто — работаем по старому одноразовому коду
-  var currentCode = "";
-  var verifiedAt = 0;
-  var legacy = false;
-
-  function normalize(raw) {
-    var s = String(raw || "").trim().toUpperCase();
-    if (s.length !== 6) return null;
-    for (var i = 0; i < s.length; i++) if (ALPHABET.indexOf(s[i]) < 0) return null;
-    return s;
-  }
-
-  function setStatus(node, text, kind) {
-    node.textContent = text || "";
-    node.className = "code-status" + (kind ? " " + kind : "");
-  }
-
-  function pairUrl(code) { return BASE + "/pair/" + encodeURIComponent(code) + ".json"; }
-  function transferUrl(code) { return BASE + "/transfer/" + encodeURIComponent(code) + ".json"; }
-  function deviceUrl(id) { return BASE + "/devices/" + encodeURIComponent(id) + ".json"; }
-
-  function b64utf8(str) {
-    var bytes = new TextEncoder().encode(str);
-    var bin = "";
-    var chunk = 0x8000;
-    for (var i = 0; i < bytes.length; i += chunk) {
-      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
-    }
-    return btoa(bin);
-  }
-
-  function utf8b64(str) {
-    var bin = atob(str);
-    var bytes = new Uint8Array(bin.length);
-    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-
-  function validUrl(raw) {
-    var s = String(raw || "").trim();
-    if (s.length < 8 || s.length > 2048) return false;
-    if (/\s/.test(s)) return false;
-    var low = s.toLowerCase();
-    return low.indexOf("http://") === 0 || low.indexOf("https://") === 0;
-  }
-
-  function validId(raw) {
-    var s = String(raw || "");
-    if (s.length !== 16) return false;
-    for (var i = 0; i < s.length; i++) if (ALPHABET.indexOf(s[i]) < 0) return false;
-    return true;
-  }
-
-  function loadDevices() {
-    try {
-      var v = JSON.parse(localStorage.getItem(STORE) || "{}");
-      return (v && typeof v === "object") ? v : {};
-    } catch (e) { return {}; }
-  }
-
-  function saveDevices(devices) {
-    try { localStorage.setItem(STORE, JSON.stringify(devices)); } catch (e) {}
-  }
-
-  function showDevices() {
-    var devices = loadDevices();
-    var ids = Object.keys(devices);
-    devicesBar.classList.toggle("code-hidden", ids.length === 0);
-    deviceSel.innerHTML = "";
-    ids.forEach(function (id) {
-      var o = document.createElement("option");
-      o.value = id;
-      o.textContent = devices[id].name || id;
-      deviceSel.appendChild(o);
-    });
-    if (currentDevice && devices[currentDevice]) deviceSel.value = currentDevice;
-    else if (ids.length) currentDevice = deviceSel.value;
-  }
-
-  function addRow(name, url, epg) {
-    if (rows.children.length >= MAX) return null;
-    var row = document.createElement("div");
-    row.className = "code-row";
-
-    var nameInput = document.createElement("input");
-    nameInput.className = "name";
-    nameInput.type = "text";
-    nameInput.placeholder = "Название (необязательно)";
-    nameInput.value = name || "";
-    nameInput.autocomplete = "off";
-
-    var urlInput = document.createElement("input");
-    urlInput.className = "url";
-    urlInput.type = "url";
-    urlInput.placeholder = "https://…/playlist.m3u";
-    urlInput.value = url || "";
-    urlInput.autocomplete = "off";
-    urlInput.spellcheck = false;
-
-    var epgInput = document.createElement("input");
-    epgInput.className = "epg";
-    epgInput.type = "url";
-    epgInput.placeholder = "EPG (необязательно)";
-    epgInput.value = epg || "";
-    epgInput.autocomplete = "off";
-    epgInput.spellcheck = false;
-
-    var del = document.createElement("button");
-    del.className = "del";
-    del.type = "button";
-    del.setAttribute("aria-label", "Удалить строку");
-    del.textContent = "✕";
-    del.addEventListener("click", function () {
-      row.remove();
-      if (rows.children.length === 0) addRow("", "", "");
-    });
-
-    row.appendChild(nameInput);
-    row.appendChild(urlInput);
-    row.appendChild(epgInput);
-    row.appendChild(del);
-    rows.appendChild(row);
-    return urlInput;
-  }
-
-  function clearRows() { rows.innerHTML = ""; }
-
-  function renderItems(items) {
-    clearRows();
-    (items || []).slice(0, MAX).forEach(function (it) {
-      addRow(it.name || "", it.url || "", it.epg || "");
-    });
-    if (!rows.children.length) addRow("", "", "");
-  }
-
-  function collectItems() {
-    var items = [];
-    var fields = rows.querySelectorAll(".code-row");
-    for (var i = 0; i < fields.length; i++) {
-      var name = fields[i].querySelector(".name").value.trim();
-      var url = fields[i].querySelector(".url").value.trim();
-      var epg = fields[i].querySelector(".epg").value.trim();
-      if (!url) continue;
-      if (!validUrl(url)) return null;
-      if (epg && !validUrl(epg)) return null;
-      items.push({ name: name.replace(/[\t\r\n]+/g, " ").trim(), url: url, epg: epg });
-    }
-    return items;
-  }
-
-  function showForm() {
-    stepCode.classList.add("code-hidden");
-    stepForm.classList.remove("code-hidden");
-    showDevices();
-    if (currentDevice) loadDevice(currentDevice);
-    else renderItems([]);
-    var first = rows.querySelector("input.url");
-    if (first) first.focus();
-  }
-
-  function showDone() {
-    stepForm.classList.add("code-hidden");
-    stepDone.classList.remove("code-hidden");
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  function parseDevice(data) {
-    if (!data || !data.data) return null;
-    var items;
-    try {
-      items = JSON.parse(utf8b64(data.data));
-    } catch (e) { return null; }
-    return {
-      rev: Number(data.rev) || 0,
-      name: data.name || "",
-      updated: Number(data.updated) || 0,
-      items: Array.isArray(items) ? items : []
-    };
-  }
-
-  function loadDevice(id) {
-    if (!validId(id)) return;
-    setStatus(statusForm, "Загружаю плейлисты устройства…", "");
-    fetch(deviceUrl(id), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (data) {
-        var dev = parseDevice(data);
-        if (!dev) {
-          setStatus(statusForm, "Не удалось прочитать плейлисты устройства.", "err");
-          return;
-        }
-        renderItems(dev.items);
-        if (dev.updated) lastSync.textContent = "Последняя отправка с телевизора: " + new Date(dev.updated).toLocaleString();
-        else lastSync.textContent = "";
-        setStatus(statusForm, "");
-      })
-      .catch(function () {
-        setStatus(statusForm, "Нет связи с сервером. Проверьте интернет.", "err");
-      });
-  }
-
-  function checkCode() {
-    var code = normalize(codeInput.value);
-    if (!code) {
-      setStatus(statusCode, "Код — 6 символов: буквы и цифры (без 0, O, 1, I, L).", "err");
-      return;
-    }
-    setStatus(statusCode, "Проверяю код…", "");
-    el("btnCheck").disabled = true;
-    fetch(pairUrl(code), { cache: "no-store" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        el("btnCheck").disabled = false;
-        if (data && data.device && validId(data.device)) {
-          // телевизор уже привязан (код повторно открыли) — просто редактируем его список
-          currentDevice = data.device;
-          var devices = loadDevices();
-          if (!devices[currentDevice]) devices[currentDevice] = { name: data.name || "Телевизор" };
-          saveDevices(devices);
-          setStatus(statusCode, "");
-          showForm();
-          return;
-        }
-        if (data && data.ts && Date.now() - Number(data.ts) > TTL) {
-          setStatus(statusCode, "Код истёк. Откройте новый код на телевизоре.", "err");
-          return;
-        }
-        if (!data) {
-          // старая версия приложения: код из /transfer
-          return checkLegacy(code);
-        }
-        bindDevice(code);
-      })
-      .catch(function () {
-        el("btnCheck").disabled = false;
-        setStatus(statusCode, "Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
-      });
-  }
-
-  function bindDevice(code) {
-    // генерируем ID устройства и записываем его в ветку кода — телевизор подхватит за пару секунд
-    var id = "";
-    for (var i = 0; i < 16; i++) id += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
-    fetch(pairUrl(code) + "?print=silent", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json; charset=utf-8" },
-      cache: "no-store",
-      body: JSON.stringify({ ts: { ".sv": "timestamp" }, device: id })
-    })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return fetch(deviceUrl(id), { cache: "no-store" }); })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (data) {
-        currentDevice = id;
-        var devices = loadDevices();
-        devices[id] = { name: (data && data.name) || "Noxis IPTV" };
-        saveDevices(devices);
-        el("btnCheck").disabled = false;
-        setStatus(statusCode, "");
-        showForm();
-      })
-      .catch(function () {
-        el("btnCheck").disabled = false;
-        setStatus(statusCode, "Не удалось привязать телевизор. Проверьте интернет и попробуйте снова.", "err");
-      });
-  }
-
-  function checkLegacy(code) {
-    return fetch(transferUrl(code), { cache: "no-store" })
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (data) {
-        el("btnCheck").disabled = false;
-        if (!data) {
-          setStatus(statusCode, "Код не найден или уже истёк. Откройте новый код на телевизоре.", "err");
-          return;
-        }
-        if (data.data) {
-          setStatus(statusCode, "Этот код уже использован. Откройте новый на телевизоре.", "err");
-          return;
-        }
-        if (data.ts && Date.now() - Number(data.ts) > TTL) {
-          setStatus(statusCode, "Код истёк. Откройте новый на телевизоре.", "err");
-          return;
-        }
-        legacy = true;
-        currentDevice = "";
-        currentCode = code;
-        verifiedAt = Date.now();
-        setStatus(statusCode, "");
-        showForm();
-      })
-      .catch(function () {
-        el("btnCheck").disabled = false;
-        setStatus(statusCode, "Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
-      });
-  }
-
-  function sendLegacy(items) {
-    var text = items.map(function (it) {
-      return it.name + "\t" + it.url + "\t" + it.epg;
-    }).join("\n");
-    return fetch(transferUrl(currentCode) + "?print=silent", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json; charset=utf-8" },
-      cache: "no-store",
-      body: JSON.stringify({ data: b64utf8(text) })
-    });
-  }
-
-  function send() {
-    if (!currentDevice && !currentCode) return;
-    var items = collectItems();
-    if (items === null) {
-      setStatus(statusForm, "Ссылка должна начинаться с http:// или https:// и быть без пробелов.", "err");
-      return;
-    }
-    if (!items.length) {
-      setStatus(statusForm, "Вставьте хотя бы одну ссылку на плейлист.", "err");
-      return;
-    }
-    setStatus(statusForm, "Отправляю…", "");
-    el("btnSend").disabled = true;
-
-    var task;
-    if (legacy) {
-      task = sendLegacy(items);
-    } else {
-      var devices = loadDevices();
-      var rev = ((devices[currentDevice] && devices[currentDevice].rev) || 0) + 1;
-      var payload = { rev: rev, updated: { ".sv": "timestamp" }, name: "Noxis IPTV", data: b64utf8(JSON.stringify(items)) };
-      task = fetch(deviceUrl(currentDevice) + "?print=silent", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        cache: "no-store",
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        devices[currentDevice].rev = rev;
-        saveDevices(devices);
-      });
-    }
-    task
-      .then(function () { showDone(); })
-      .catch(function () {
-        el("btnSend").disabled = false;
-        setStatus(statusForm, "Не удалось отправить. Проверьте интернет и попробуйте снова.", "err");
-      });
-  }
-
-  codeInput.addEventListener("input", function () {
-    codeInput.value = codeInput.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
-  });
-  codeInput.addEventListener("keydown", function (e) {
-    if (e.key === "Enter") { e.preventDefault(); checkCode(); }
-  });
-  el("btnCheck").addEventListener("click", checkCode);
-  el("btnAdd").addEventListener("click", function () {
-    var input = addRow("", "", "");
-    if (input) input.focus();
-  });
-  el("btnSend").addEventListener("click", send);
-  deviceSel.addEventListener("change", function () {
-    currentDevice = deviceSel.value;
-    loadDevice(currentDevice);
-  });
-  el("btnForget").addEventListener("click", function () {
-    var id = deviceSel.value;
-    if (!id || !confirm("Забыть это устройство? Плейлисты останутся на телевизоре.")) return;
-    var devices = loadDevices();
-    delete devices[id];
-    saveDevices(devices);
-    currentDevice = "";
-    renderItems([]);
-    showDevices();
-    setStatus(statusForm, "Устройство забыто. Привяжите его заново кодом с телевизора.", "ok");
-  });
-
-  // Если страницу открыли по QR (?c=КОД), подставляем код и сразу проверяем
-  var params = new URLSearchParams(window.location.search);
-  var fromUrl = normalize(params.get("c"));
-  if (fromUrl) {
-    codeInput.value = fromUrl;
-    checkCode();
-  } else {
-    var devices = loadDevices();
-    var ids = Object.keys(devices);
-    if (ids.length === 1) {
-      currentDevice = ids[0];
-      showForm();
-    }
-  }
-})();
-</script>
+<script src="js/link.js?v=3"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
