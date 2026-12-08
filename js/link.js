@@ -706,15 +706,10 @@
             return;
           }
 
-          // Код от телевизора: сразу открываем его устройство — как при входе по ключу.
+          // Код от телевизора: завершаем привязку (записываем device в код), иначе
+          // телевизор останется в состоянии «жду привязки» и будет писать «не подключён».
           if (validId(data.tv)) {
-            setBusy(false);
-            var devices = loadDevices();
-            devices[data.tv] = { name: data.name || "Телевизор" };
-            saveDevices(devices);
-            state.devices = devices;
-            state.name = devices[data.tv].name;
-            openDevice(data.tv);
+            bindDevice(code, data.tv);
             return;
           }
 
@@ -726,10 +721,13 @@
         });
     }
 
-    function bindDevice(code) {
-      var id = "";
-      for (var i = 0; i < 16; i++) {
-        id += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+    function bindDevice(code, tvId) {
+      // Если код от телевизора — привязываемся к его ID, чтобы сайт и ТВ смотрели в одну ветку.
+      var id = validId(tvId) ? tvId : "";
+      if (!id) {
+        for (var i = 0; i < 16; i++) {
+          id += ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+        }
       }
 
       fetch(pairUrl(code) + "?print=silent", {
