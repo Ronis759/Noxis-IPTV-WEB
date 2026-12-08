@@ -424,7 +424,13 @@ code {
 
 .link-card {
   position: relative;
-  padding: clamp(20px, 3vw, 28px);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  /* Окно растёт только до этой высоты: дальше прокручивается тело, а не страница. */
+  max-height: min(760px, calc(100vh - 110px));
+  padding: clamp(18px, 2.6vw, 26px);
   border-radius: 26px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background:
@@ -459,7 +465,12 @@ code {
   flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 16px;
+  gap: 10px 16px;
+  flex: none;
+}
+.link-card__headcopy {
+  flex: 1 1 200px;
+  min-width: 0;
 }
 .link-card__kicker {
   margin: 0 0 6px;
@@ -473,12 +484,15 @@ code {
   margin: 0;
   font-size: clamp(1.3rem, 2.2vw, 1.55rem);
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 .link-card__sub {
-  flex-basis: 100%;
-  margin: 12px 0 0;
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 10px 0 0;
   font-size: 0.9rem;
   color: var(--muted);
+  overflow-wrap: anywhere;
 }
 .link-pill {
   display: inline-flex;
@@ -511,7 +525,23 @@ code {
   box-shadow: 0 0 0 4px rgba(70, 224, 160, 0.16);
 }
 
-.link-card__body { margin-top: 18px; }
+.link-card__body {
+  margin-top: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  overscroll-behavior: contain;
+}
+.link-card__body::-webkit-scrollbar { width: 6px; }
+.link-card__body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
+
+/* Защита: любые поля и кнопки остаются в пределах карточки. */
+.link-card input,
+.link-card button,
+.link-card textarea { max-width: 100%; box-sizing: border-box; }
 
 .link-form {
   display: flex;
@@ -554,7 +584,9 @@ code {
 .link-key {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
+  min-width: 0;
   margin-top: 12px;
   padding: 10px 12px;
   border-radius: 13px;
@@ -668,6 +700,7 @@ code {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   padding: 11px 12px;
   border-radius: 15px;
   border: 1px solid var(--line);
@@ -702,6 +735,7 @@ code {
   font: 600 0.7rem/1.3 "Cascadia Code", Consolas, monospace;
   letter-spacing: 0.04em;
   color: var(--muted-2);
+  word-break: break-all;
 }
 
 .link-alert {
@@ -715,54 +749,56 @@ code {
 }
 
 .link-rows {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
+  min-width: 0;
   margin-top: 14px;
-  max-height: min(50vh, 430px);
-  overflow-y: auto;
-  padding-right: 2px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
-.link-rows::-webkit-scrollbar { width: 6px; }
-.link-rows::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
 
 .link-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
   gap: 8px;
-  padding: 11px;
+  min-width: 0;
+  padding: 10px;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: rgba(4, 7, 18, 0.28);
 }
 .link-field {
+  display: block;
   width: 100%;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 9px 11px;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
   color: var(--text);
   font: inherit;
   font-size: 0.85rem;
+  line-height: 1.3;
+  text-overflow: ellipsis;
   outline: none;
   transition: border-color 0.2s, background 0.2s;
 }
 .link-field::placeholder { color: var(--muted-2); }
 .link-field:focus { border-color: rgba(255, 204, 51, 0.65); background: rgba(255, 255, 255, 0.06); }
+/* Название и EPG — в одной строке; ссылка — на всю ширину под ними. */
 .link-field--name { grid-column: 1; grid-row: 1; }
-.link-field--url { grid-column: 1 / -1; grid-row: 2; }
-.link-field--epg { grid-column: 1 / -1; grid-row: 3; }
+.link-field--epg  { grid-column: 2; grid-row: 1; }
+.link-field--url  { grid-column: 1 / -1; grid-row: 2; }
 .link-row__del {
-  grid-column: 2;
+  grid-column: 3;
   grid-row: 1;
   align-self: center;
   justify-self: end;
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
+  flex: none;
   border-radius: 10px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.04);
@@ -803,6 +839,21 @@ code {
   transition: color 0.2s;
 }
 .link-unlink:hover { color: #ff9fac; }
+
+/* Узкие экраны: поля строки идут в один столбец, кнопка удаления — справа от названия. */
+@media (max-width: 560px) {
+  .link-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: stretch;
+  }
+  .link-field--name { grid-column: 1; grid-row: 1; }
+  .link-row__del   { grid-column: 2; grid-row: 1; align-self: center; }
+  .link-field--url { grid-column: 1 / -1; grid-row: 2; }
+  .link-field--epg { grid-column: 1 / -1; grid-row: 3; }
+  .link-card__headcopy { flex-basis: 100%; }
+  .link-pill { margin-top: 2px; }
+  .link-key__text { flex-basis: 100%; }
+}
 
 .mock-caption {
   margin: 14px 4px 0;
@@ -1425,6 +1476,8 @@ body.lb-open { overflow: hidden; }
   .link-saved__name { flex-basis: calc(100% - 42px); }
   .link-saved__row .btn { margin-left: 40px; }
   .notice { flex-direction: row; }
+  .hero-link { max-width: 100%; }
+  .link-card { max-height: calc(100vh - 96px); }
 }
 
 /* --------------------------- Уменьшение движения ------------------------ */
