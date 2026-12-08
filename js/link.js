@@ -247,20 +247,35 @@
 
     /* --------------------------- Экран: код ----------------------------- */
 
-    /** Список сохранённых устройств — показывается и на экране ввода кода, и в редакторе. */
+    /**
+     * Список сохранённых устройств. На главной — в отдельной колонке справа (всегда виден),
+     * на странице привязки — внутри карточки.
+     */
     function renderSavedList(body) {
       var ids = Object.keys(state.devices);
-      if (!ids.length) return null;
-      var saved = document.createElement("div");
-      saved.className = "link-saved";
-
-      var title = document.createElement("p");
-      title.className = "link-saved__title";
-      title.textContent = "Сохранённые устройства";
-      saved.appendChild(title);
-
-      var list = document.createElement("div");
-      list.className = "link-saved__list";
+      var aside = document.getElementById("cloud-devices-list");
+      var list = aside;
+      var saved = null;
+      if (!list) {
+        if (!ids.length || !body) return null;
+        saved = document.createElement("div");
+        saved.className = "link-saved";
+        var title = document.createElement("p");
+        title.className = "link-saved__title";
+        title.textContent = "Сохранённые устройства";
+        saved.appendChild(title);
+        list = document.createElement("div");
+        list.className = "link-saved__list";
+      } else {
+        list.innerHTML = "";
+        var empty = document.createElement("p");
+        empty.className = "cloud-devices__empty";
+        if (!ids.length) {
+          empty.textContent = "Пока нет привязанных устройств. Введите код с экрана устройства слева.";
+          list.appendChild(empty);
+          return null;
+        }
+      }
 
       ids.forEach(function (id) {
         var info = state.devices[id] || {};
@@ -303,8 +318,10 @@
         list.appendChild(row);
       });
 
-      saved.appendChild(list);
-      body.appendChild(saved);
+      if (saved) {
+        saved.appendChild(list);
+        if (body) body.appendChild(saved);
+      }
       return saved;
     }
 
@@ -617,7 +634,7 @@
       switchBtn.type = "button";
       switchBtn.className = "btn btn-small btn-ghost";
       switchBtn.textContent = "Сменить";
-      switchBtn.addEventListener("click", function () { renderConnect("Выберите сохранённый устройство или введите новый код.", ""); });
+      switchBtn.addEventListener("click", function () { renderConnect("Выберите сохранённое устройство или введите новый код.", ""); });
 
       bar.appendChild(avatar);
       bar.appendChild(meta);
@@ -1188,7 +1205,7 @@
       }
       if (lastDevice() === id) rememberDevice("");
 
-      renderConnect("Устройство отвязан. Чтобы вернуть управление, введите новый код с его экрана.", "ok");
+      renderConnect("Устройство отвязано. Чтобы вернуть управление, введите новый код с его экрана.", "ok");
     }
 
     /* ------------------------------ Старт ------------------------------- */

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Noxis IPTV — плеер для Android TV и ТВ-боксов</title>
-  <meta name="description" content="Noxis IPTV — бесплатный плеер для Android TV и ТВ-боксов. Привяжите устройство к сайту по коду и управляйте плейлистами из браузера. HLS, MPEG-TS, UDP и RTSP, программа передач, архив и автообновление.">
+  <meta name="description" content="Noxis IPTV — бесплатный плеер для Android TV и ТВ-боксов. Двусторонняя синхронизация плейлистов с сайтом: получение с устройства, автообновление, список сохранённых устройств, привязка по коду и ключу. HLS, MPEG-TS, UDP, RTSP, архив и телепрограмма.">
   <meta name="theme-color" content="#070a16">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Noxis IPTV — плеер для Android TV и ТВ-боксов">
-  <meta property="og:description" content="Бесплатный плеер для Android TV и ТВ-боксов: плейлисты, программа передач, архив, избранное и управление с сайта по коду.">
+  <meta property="og:description" content="Бесплатный плеер для Android TV и ТВ-боксов: плейлисты, программа передач, архив, избранное и двусторонняя синхронизация с сайтом.">
   <meta property="og:url" content="https://ronis759.github.io/Noxis-IPTV-WEB/">
   <meta property="og:image" content="https://ronis759.github.io/Noxis-IPTV-WEB/assets/banner.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/icon.png">
   <link rel="canonical" href="https://ronis759.github.io/Noxis-IPTV-WEB/">
-  <link rel="stylesheet" href="css/styles.css?v=9">
+  <link rel="stylesheet" href="css/styles.css?v=10">
 
   <script type="application/ld+json">
   {
@@ -26,15 +26,15 @@
     "name": "Noxis IPTV",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Android 5.0+",
-    "description": "Бесплатный плеер для Android TV и ТВ-боксов: HLS, MPEG-TS, UDP и RTSP, программа передач, архив, избранное и настройка пульта.",
+    "description": "Бесплатный плеер для Android TV и ТВ-боксов: HLS, MPEG-TS, UDP и RTSP, программа передач, архив, избранное, настройка пульта и двусторонняя синхронизация плейлистов с сайтом.",
     "url": "https://ronis759.github.io/Noxis-IPTV-WEB/",
     "downloadUrl": "https://github.com/Ronis759/Noxis-IPTV/releases/latest",
     "softwareVersion": "latest",
     "screenshot": [
-      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/channels-list.jpg",
-      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/archive-epg.jpg",
-      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/channel-osd.jpg",
-      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/settings.png"
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/Screenshot_16.png",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/Screenshot_17.png",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/Screenshot_18.png",
+      "https://ronis759.github.io/Noxis-IPTV-WEB/assets/screenshots/Screenshot_19.png"
     ],
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
     "license": "https://github.com/Ronis759/Noxis-IPTV/blob/main/LICENSE"
@@ -57,11 +57,9 @@
     </button>
 
     <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
-      <a href="#features">Возможности</a>
       <a href="#look">Интерфейс</a>
       <a href="#install">Установка</a>
       <a href="#faq">Вопросы</a>
-      <a class="btn btn-small btn-code" href="#link">Привязать ТВ</a>
       <a class="btn btn-small btn-accent" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         Скачать APK
@@ -91,108 +89,92 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Скачать APK
           </a>
-          <a class="btn btn-ghost btn-large" href="#link">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 21h6M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            Привязать устройство
-          </a>
         </div>
         <p class="hero-note">Свежая версия — на странице Releases. <a href="#install">Как установить</a></p>
 
         <ul class="hero-badges" aria-label="Ключевые возможности">
-          <li>До 10 плейлистов</li>
-          <li>Управление с телефона</li>
-          <li>Архив и телепрограмма</li>
-          <li>Без рекламы</li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span><b>До 10 плейлистов</b><small>M3U, M3U8 и локальные файлы</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 18h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span><b>Управление с телефона</b><small>Сайт всегда под рукой</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><b>Архив и программа</b><small>Перемотка и расписание</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <span><b>Без рекламы</b><small>Только ваши каналы</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+            </span>
+            <span><b>Сайт и ТВ синхронно</b><small>Правки приходят сами</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M11 4.5 13 3l1.5 3.2 3.4.7-.6 3.4 2.3 2.6-2.7 2.2.1 3.5-3.5.2L11.4 21 9 18.8l-3.4.4-.6-3.4L2.5 13l2.4-2.5L4.3 7l3.4-.4L11 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <span><b>Избранное и история</b><small>Любимые каналы рядом</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </span>
+            <span><b>Свой пульт</b><small>Назначьте свои кнопки</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><b>Резервная копия</b><small>В файл или в облако</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span><b>Автообновление</b><small>Всегда свежая версия</small></span>
+          </li>
+          <li>
+            <span class="hero-badges__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+            </span>
+            <span><b>Шесть тем</b><small>И настройка шрифта</small></span>
+          </li>
         </ul>
       </div>
 
-      <!-- Карточка привязки: поле кода и пульт управления плейлистами -->
-      <div class="hero-link" id="link">
-        <div class="link-card" data-noxis-link>
-          <!-- Содержимое строит js/link.js -->
+      <!-- Noxis Cloud справа от заголовка: редактор + список сохранённых устройств -->
+      <div class="cloud-grid" id="link">
+        <div class="cloud-editor">
+          <div class="link-card" data-noxis-link>
+            <!-- Содержимое строит js/link.js -->
+          </div>
         </div>
+
+        <aside class="cloud-devices" id="cloud-devices" aria-label="Сохранённые устройства">
+          <p class="link-card__kicker">Noxis Cloud</p>
+          <h3 class="cloud-devices__title">Сохранённые устройства</h3>
+          <p class="cloud-devices__hint">Откройте устройство, чтобы менять плейлисты. Код нужен только при первой привязке.</p>
+          <div class="cloud-devices__list" id="cloud-devices-list"></div>
+        </aside>
       </div>
 
     </div>
 
     <div class="stripe" aria-hidden="true"></div>
-  </section>
-
-  <!-- ======================= FEATURES ======================= -->
-  <section class="section" id="features">
-    <div class="container">
-      <header class="section-head">
-        <p class="section-kicker">Возможности</p>
-        <h2>Всё, что нужно для просмотра</h2>
-        <p class="section-sub">Без рекламы, регистрации и подписок. Только плеер, ваши плейлисты и удобное управление.</p>
-      </header>
-
-      <div class="cards">
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <h3>До 10 плейлистов</h3>
-          <p>Загружайте M3U из файла или по ссылке. Каждый источник — отдельная сворачиваемая группа, а избранное и история общие.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3" y="4" width="18" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          </span>
-          <h3>Плейлисты с сайта</h3>
-          <p>Привяжите устройство по коду и меняйте ссылки в браузере. Код нужен один раз — дальше устройство запоминается.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Программа и архив</h3>
-          <p>Телепрограмма каналов, архив передач и перемотка. Позиция просмотра запоминается, чтобы продолжить с того же места.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4.5 13 3l1.5 3.2 3.4.7-.6 3.4 2.3 2.6-2.7 2.2.1 3.5-3.5.2L11.4 21 9 18.8l-3.4.4-.6-3.4L2.5 13l2.4-2.5L4.3 7l3.4-.4L11 4.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Избранное и история</h3>
-          <p>Отмечайте каналы звёздочкой, скрывайте ненужные группы. Последние 30 каналов всегда под рукой.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          </span>
-          <h3>Свой пульт</h3>
-          <p>Назначьте действия на стрелки, цветные кнопки, Меню и Info. Интерфейс подстраивается под ваш пульт.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18M3 12h18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-          <h3>Шесть тем и настройка шрифта</h3>
-          <p>Бирюзовая, синяя, янтарная, фиолетовая, красная и контрастная схема. Размер шрифта и затемнение подложки — по вкусу.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Резервная копия</h3>
-          <p>Сохраняйте настройки в файл или по ссылке и переносите на новый бокс за пару шагов.</p>
-        </article>
-
-        <article class="card">
-          <span class="card-icon">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <h3>Автообновление</h3>
-          <p>Приложение само проверяет новые версии на GitHub и сверяет подпись файла перед установкой.</p>
-        </article>
-      </div>
-    </div>
   </section>
 
   <!-- ======================= LOOK ======================= -->
@@ -207,54 +189,54 @@
       <div class="gallery">
 
         <figure class="shot-card">
-          <a class="shot-link" href="assets/screenshots/channels-list.jpg" data-title="Список каналов"
-             data-caption="Логотипы, текущая передача, полоса прогресса, избранное и отметка играющего канала.">
-            <img src="assets/screenshots/channels-list.jpg" width="1598" height="899" loading="lazy"
-                 alt="Список каналов Noxis IPTV поверх трансляции: логотипы, названия передач и полоса прогресса">
+          <a class="shot-link" href="assets/screenshots/Screenshot_16.png" data-title="Список каналов"
+             data-caption="Логотипы, названия каналов, активный канал и поиск — прямо поверх трансляции.">
+            <img src="assets/screenshots/Screenshot_16.png" width="1080" height="607" loading="lazy"
+                 alt="Список каналов Noxis IPTV поверх трансляции: логотипы, названия и выбранный канал">
             <span class="shot-zoom" aria-hidden="true">⤢</span>
           </a>
           <figcaption>
             <b>Список каналов</b>
-            <span>Программа и прогресс в каждой строке</span>
+            <span>Логотипы, поиск и активный канал</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card">
-          <a class="shot-link" href="assets/screenshots/archive-epg.jpg" data-title="Архив и телепрограмма"
-             data-caption="Слева — каналы, справа — передачи выбранного канала. Видно, что было, что идёт и что будет.">
-            <img src="assets/screenshots/archive-epg.jpg" width="1601" height="900" loading="lazy"
-                 alt="Архив и телепрограмма Noxis IPTV: список каналов и передачи выбранного канала по времени">
+          <a class="shot-link" href="assets/screenshots/Screenshot_17.png" data-title="Источники и привязка"
+             data-caption="Добавление плейлистов, открытые каналы и подключение к сайту — в одном разделе настроек.">
+            <img src="assets/screenshots/Screenshot_17.png" width="1080" height="607" loading="lazy"
+                 alt="Раздел «Источники» в настройках Noxis IPTV: добавление плейлистов и подключение к сайту">
             <span class="shot-zoom" aria-hidden="true">⤢</span>
           </a>
           <figcaption>
-            <b>Архив и телепрограмма</b>
-            <span>Что было, что идёт и что будет</span>
+            <b>Источники и привязка</b>
+            <span>Плейлисты и связь с сайтом</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card">
-          <a class="shot-link" href="assets/screenshots/channel-osd.jpg" data-title="Плашка и описание"
-             data-caption="Номер и название канала, текущая передача, «ещё N мин», следующая передача и описание.">
-            <img src="assets/screenshots/channel-osd.jpg" width="1595" height="892" loading="lazy"
-                 alt="Плашка канала Noxis IPTV с описанием текущей передачи и следующей программой">
+          <a class="shot-link" href="assets/screenshots/Screenshot_18.png" data-title="Резервная копия"
+             data-caption="Сохранение настроек в облако и в файл, восстановление по коду — чтобы не потерять список каналов.">
+            <img src="assets/screenshots/Screenshot_18.png" width="1080" height="607" loading="lazy"
+                 alt="Раздел «Резервная копия» Noxis IPTV: сохранение в облако и восстановление по коду">
             <span class="shot-zoom" aria-hidden="true">⤢</span>
           </a>
           <figcaption>
-            <b>Плашка и описание</b>
-            <span>Подробности передачи поверх эфира</span>
+            <b>Резервная копия</b>
+            <span>Облако и файл настроек</span>
           </figcaption>
         </figure>
 
         <figure class="shot-card">
-          <a class="shot-link" href="assets/screenshots/settings.png" data-title="Настройки"
-             data-caption="Источник, обновление, воспроизведение, оформление, список каналов, пульт и резервная копия — в одном окне.">
-            <img src="assets/screenshots/settings.png" width="1595" height="894" loading="lazy"
-                 alt="Окно настроек Noxis IPTV с разделами: источник, обновление, воспроизведение, оформление, кнопки пульта">
+          <a class="shot-link" href="assets/screenshots/Screenshot_19.png" data-title="Оформление"
+             data-caption="Язык, цветовая схема, часы, размер шрифта, затемнение и анимации — под ваш экран.">
+            <img src="assets/screenshots/Screenshot_19.png" width="1080" height="607" loading="lazy"
+                 alt="Раздел «Оформление» Noxis IPTV: язык, тема, часы, шрифт и анимации">
             <span class="shot-zoom" aria-hidden="true">⤢</span>
           </a>
           <figcaption>
-            <b>Настройки</b>
-            <span>Всё в одном окне, без кнопки «Сохранить»</span>
+            <b>Оформление</b>
+            <span>Шесть тем и настройка шрифта</span>
           </figcaption>
         </figure>
 
@@ -344,7 +326,12 @@
 
         <details>
           <summary>Как привязать устройство к сайту?</summary>
-          <p>На устройстве откройте <b>Настройки → Источник → «Добавить по коду»</b> и введите показанный код в поле на этой странице. Код действует 10 минут, а привязка запоминается в браузере: дальше вы меняете плейлисты без кода. Отвязать устройство можно там же, на карточке.</p>
+          <p>На устройстве откройте <b>Настройки → Источники → «Привязать устройство к сайту»</b> и введите показанный код в поле на этой странице. Код действует 10 минут, а привязка запоминается в браузере. Все сохранённые устройства видны в отдельной колонке — можно открыть любое без кода. Отвязать устройство можно там же.</p>
+        </details>
+
+        <details>
+          <summary>Как перенести плейлисты с устройства на сайт?</summary>
+          <p>Нажмите <b>«Получить с устройства»</b> в редакторе — сайт загрузит текущие плейлисты. Также список обновляется сам каждые 10 секунд, если вы не редактируете поля в этот момент.</p>
         </details>
       </div>
     </div>
@@ -364,28 +351,6 @@
         </div>
         <a class="btn btn-accent btn-large tg-btn" href="https://t.me/noxis_iptv" target="_blank" rel="noopener">
           Открыть канал @noxis_iptv
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ======================= CTA ======================= -->
-  <section class="cta">
-    <div class="stripe" aria-hidden="true"></div>
-    <div class="container cta-inner">
-      <img src="assets/icon.png" alt="" width="72" height="72" class="cta-icon">
-      <div>
-        <h2>Готовы попробовать?</h2>
-        <p>Скачайте свежую версию и подключите свой плейлист.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-accent btn-large" href="https://github.com/Ronis759/Noxis-IPTV/releases/latest" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Скачать APK
-        </a>
-        <a class="btn btn-ghost btn-large" href="https://t.me/noxis_iptv" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.2 18.7 19.5c-.24 1.08-.88 1.34-1.79.83l-4.94-3.64-2.38 2.29c-.26.26-.48.48-.99.48l.36-5.03 9.16-8.27c.4-.35-.09-.55-.62-.2L6.18 12.9l-4.87-1.52c-1.06-.33-1.08-1.06.22-1.57L20.53 2.7c.88-.33 1.65.2 1.41 1.5Z" fill="currentColor"/></svg>
-          Telegram
         </a>
       </div>
     </div>
@@ -438,14 +403,14 @@
     </div>
     <div class="lightbox-stage">
       <button class="lightbox-nav prev" type="button" aria-label="Предыдущий скриншот">‹</button>
-      <img id="lightbox-img" src="assets/screenshots/channels-list.jpg" alt="">
+      <img id="lightbox-img" src="assets/screenshots/Screenshot_16.png" alt="">
       <button class="lightbox-nav next" type="button" aria-label="Следующий скриншот">›</button>
     </div>
     <p class="lightbox-desc" id="lightbox-desc"></p>
   </div>
 </dialog>
 
-<script src="js/link.js?v=11"></script>
+<script src="js/link.js?v=12"></script>
 <script src="js/main.js?v=3"></script>
 </body>
 </html>

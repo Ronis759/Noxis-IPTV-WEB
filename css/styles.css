@@ -331,7 +331,7 @@ code {
   grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
   gap: clamp(32px, 5vw, 68px);
   align-items: center;
-  padding-bottom: clamp(34px, 5vw, 56px);
+  padding-bottom: clamp(20px, 3vw, 36px);
 }
 
 .eyebrow {
@@ -384,42 +384,89 @@ code {
 }
 
 .hero-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 0;
   padding: 0;
   list-style: none;
 }
 .hero-badges li {
-  font-size: 0.79rem;
-  font-weight: 600;
-  color: var(--muted);
-  padding: 7px 14px;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 16px;
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-badges__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+  color: var(--accent);
+  background: rgba(255, 204, 51, 0.1);
+  border: 1px solid rgba(255, 204, 51, 0.22);
+}
+.hero-badges__icon svg { width: 21px; height: 21px; }
+.hero-badges b {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.hero-badges small {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.72rem;
+  color: var(--muted-2);
 }
 
-/* ------------------------- Карточка привязки ---------------------------- */
+/* ------------------------- Noxis Cloud -------------------------------- */
 
-.hero-link {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  justify-self: end;
+/* Блок Noxis Cloud — справа от заголовка в первом экране. */
+.cloud-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
-.hero-link::before {
-  content: "";
-  position: absolute;
-  inset: -40px -30px -50px;
-  z-index: -1;
-  border-radius: 40px;
-  background:
-    radial-gradient(60% 60% at 70% 20%, rgba(124, 107, 255, 0.32), transparent 70%),
-    radial-gradient(50% 50% at 10% 90%, rgba(70, 224, 192, 0.16), transparent 70%);
-  filter: blur(20px);
-  pointer-events: none;
+.cloud-editor { min-width: 0; }
+
+.cloud-devices {
+  min-width: 0;
+  padding: clamp(18px, 2.2vw, 24px);
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+.cloud-devices__title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.cloud-devices__hint {
+  margin: 0 0 16px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted-2);
+}
+.cloud-devices__list { display: grid; gap: 10px; }
+.cloud-devices__empty {
+  margin: 0;
+  padding: 14px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted-2);
 }
 
 .link-card {
@@ -428,8 +475,6 @@ code {
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  /* Окно растёт только до этой высоты: дальше прокручивается тело, а не страница. */
-  max-height: min(760px, calc(100vh - 110px));
   padding: clamp(18px, 2.6vw, 26px);
   border-radius: 26px;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -527,16 +572,8 @@ code {
 
 .link-card__body {
   margin-top: 16px;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
-  overscroll-behavior: contain;
+  min-width: 0;
 }
-.link-card__body::-webkit-scrollbar { width: 6px; }
-.link-card__body::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 99px; }
 
 /* Защита: любые поля и кнопки остаются в пределах карточки. */
 .link-card input,
@@ -897,7 +934,7 @@ code {
 
 /* ------------------------------- Секции --------------------------------- */
 
-.section { padding: clamp(64px, 8vw, 108px) 0; }
+.section { padding: clamp(22px, 3vw, 40px) 0; }
 .section-alt {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
   border-block: 1px solid var(--line);
@@ -905,7 +942,7 @@ code {
 
 .section-head {
   max-width: 740px;
-  margin-bottom: clamp(34px, 5vw, 54px);
+  margin-bottom: clamp(20px, 3vw, 32px);
 }
 
 .section-kicker {
@@ -1290,7 +1327,7 @@ body.lb-open { overflow: hidden; }
 
 .cta {
   position: relative;
-  padding: clamp(56px, 7vw, 86px) 0;
+  padding: clamp(32px, 4vw, 52px) 0 0;
   border-top: 1px solid var(--line);
   background:
     radial-gradient(50% 90% at 12% 0%, rgba(124, 107, 255, 0.16), transparent 70%),
@@ -1465,7 +1502,6 @@ body.lb-open { overflow: hidden; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .hero-inner { grid-template-columns: 1fr; gap: 38px; }
   .hero-copy { max-width: 640px; }
-  .hero-link { max-width: 560px; justify-self: start; }
   .steps { grid-template-columns: 1fr; }
 }
 
@@ -1502,7 +1538,6 @@ body.lb-open { overflow: hidden; }
   .link-saved__meta { flex-basis: calc(100% - 42px); }
   .link-saved__row .btn { margin-left: 40px; }
   .notice { flex-direction: row; }
-  .hero-link { max-width: 100%; }
   .link-card { max-height: calc(100vh - 96px); }
 }
 
