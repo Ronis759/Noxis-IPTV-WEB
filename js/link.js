@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Noxis IPTV — привязка телевизора и управление плейлистами.
+   Noxis IPTV — привязка устройства и управление плейлистами.
    Используется на главной странице и на code.html.
    ========================================================================== */
 
@@ -243,8 +243,8 @@
       root.innerHTML = "";
 
       root.appendChild(renderHead(
-        "Связь с телевизором",
-        "Введите код с экрана телевизора — и управляйте плейлистами прямо из браузера.",
+        "Связь с устройством",
+        "Введите код с экрана устройства — и управляйте плейлистами прямо из браузера.",
         false
       ));
 
@@ -264,7 +264,7 @@
       input.spellcheck = false;
       input.maxLength = 6;
       input.placeholder = "— — — — — —";
-      input.setAttribute("aria-label", "Код с телевизора");
+      input.setAttribute("aria-label", "Код с устройства");
       input.setAttribute("data-busy-disable", "");
 
       var submit = document.createElement("button");
@@ -287,7 +287,7 @@
 
       body.appendChild(form);
 
-      // Вход по постоянному ключу — для второго браузера, без нового кода с телевизора.
+      // Вход по постоянному ключу — для второго браузера, без нового кода с устройства.
       var keyForm = document.createElement("form");
       keyForm.className = "link-form link-form--key";
       keyForm.setAttribute("novalidate", "");
@@ -347,7 +347,7 @@
 
         var title = document.createElement("p");
         title.className = "link-saved__title";
-        title.textContent = "Сохранённые телевизоры";
+        title.textContent = "Сохранённые устройствоы";
         saved.appendChild(title);
 
         var list = document.createElement("div");
@@ -364,7 +364,7 @@
 
           var name = document.createElement("span");
           name.className = "link-saved__name";
-          name.textContent = info.name || "Телевизор";
+          name.textContent = info.name || "Устройство";
 
           var open = document.createElement("button");
           open.type = "button";
@@ -375,7 +375,7 @@
           var forget = document.createElement("button");
           forget.type = "button";
           forget.className = "link-saved__forget";
-          forget.setAttribute("aria-label", "Отвязать " + (info.name || "телевизор"));
+          forget.setAttribute("aria-label", "Отвязать " + (info.name || "устройство"));
           forget.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>";
           forget.addEventListener("click", function () { unlink(id); });
 
@@ -413,14 +413,14 @@
     function helpLine() {
       var wrap = document.createElement("p");
       wrap.className = "link-card__hint";
-      wrap.innerHTML = "Код — 6 символов без <b>0, O, 1, I, L</b>. После привязки код не нужен: браузер запомнит телевизор.";
+      wrap.innerHTML = "Код — 6 символов без <b>0, O, 1, I, L</b>. После привязки код не нужен: браузер запомнит устройство.";
       return wrap;
     }
 
     /* -------------------------- Экран: пульт ---------------------------- */
 
     function deviceTitle() {
-      return state.name || "Ваш телевизор";
+      return state.name || "Ваш устройство";
     }
 
     function copyKey(id, btn) {
@@ -468,7 +468,7 @@
       meta.className = "link-device__meta";
 
       var name = document.createElement("strong");
-      name.textContent = state.name || "Телевизор";
+      name.textContent = state.name || "Устройство";
 
       var id = document.createElement("span");
       id.className = "link-device__id";
@@ -481,7 +481,7 @@
       switchBtn.type = "button";
       switchBtn.className = "btn btn-small btn-ghost";
       switchBtn.textContent = "Сменить";
-      switchBtn.addEventListener("click", function () { renderConnect("Выберите сохранённый телевизор или введите новый код.", ""); });
+      switchBtn.addEventListener("click", function () { renderConnect("Выберите сохранённый устройство или введите новый код.", ""); });
 
       bar.appendChild(avatar);
       bar.appendChild(meta);
@@ -525,7 +525,7 @@
       if (state.legacy) {
         var legacyNote = document.createElement("p");
         legacyNote.className = "link-alert";
-        legacyNote.textContent = "Телевизор работает на старой версии приложения. Ссылки уйдут один раз — обновите приложение, чтобы привязать телевизор навсегда.";
+        legacyNote.textContent = "Устройство работает на старой версии приложения. Ссылки уйдут один раз — обновите приложение, чтобы привязать устройство навсегда.";
         body.appendChild(legacyNote);
       }
 
@@ -573,7 +573,7 @@
 
       var hint = document.createElement("p");
       hint.className = "link-card__hint";
-      hint.innerHTML = "Ссылка должна начинаться с <b>http://</b> или <b>https://</b>. Изменения приходят на телевизор за несколько секунд. Локальные файлы с телевизора здесь не редактируются.";
+      hint.innerHTML = "Ссылка должна начинаться с <b>http://</b> или <b>https://</b>. Изменения приходят на устройство за несколько секунд. Локальные файлы с устройства здесь не редактируются.";
       body.appendChild(hint);
 
       if (!state.legacy) {
@@ -681,14 +681,14 @@
         })
         .then(function (data) {
           if (!data) {
-            // Телевизор со старой версией приложения — одноразовый код.
+            // Устройство со старой версией приложения — одноразовый код.
             checkLegacy(code);
             return;
           }
 
           if (data.ts && Date.now() - Number(data.ts) > TTL) {
             setBusy(false);
-            setStatus("Код истёк. Откройте новый код на телевизоре.", "err");
+            setStatus("Код истёк. Откройте новый код на устройстве.", "err");
             return;
           }
 
@@ -697,17 +697,17 @@
             setBusy(false);
             var devices = loadDevices();
             if (!devices[data.device]) {
-              devices[data.device] = { name: data.name || "Телевизор" };
+              devices[data.device] = { name: data.name || "Устройство" };
               saveDevices(devices);
               state.devices = devices;
             }
-            state.name = devices[data.device].name || data.name || "Телевизор";
+            state.name = devices[data.device].name || data.name || "Устройство";
             openDevice(data.device);
             return;
           }
 
-          // Код от телевизора: завершаем привязку (записываем device в код), иначе
-          // телевизор останется в состоянии «жду привязки» и будет писать «не подключён».
+          // Код от устройства: завершаем привязку (записываем device в код), иначе
+          // устройство останется в состоянии «жду привязки» и будет писать «не подключён».
           if (validId(data.tv)) {
             bindDevice(code, data.tv);
             return;
@@ -722,7 +722,7 @@
     }
 
     function bindDevice(code, tvId) {
-      // Если код от телевизора — привязываемся к его ID, чтобы сайт и ТВ смотрели в одну ветку.
+      // Если код от устройства — привязываемся к его ID, чтобы сайт и ТВ смотрели в одну ветку.
       var id = validId(tvId) ? tvId : "";
       if (!id) {
         for (var i = 0; i < 16; i++) {
@@ -746,7 +746,7 @@
         })
         .then(function (data) {
           var devices = loadDevices();
-          devices[id] = { name: (data && data.name) || "Телевизор" };
+          devices[id] = { name: (data && data.name) || "Устройство" };
           saveDevices(devices);
           state.devices = devices;
           state.name = devices[id].name;
@@ -755,7 +755,7 @@
         })
         .catch(function () {
           setBusy(false);
-          setStatus("Не удалось привязать телевизор. Проверьте интернет и попробуйте снова.", "err");
+          setStatus("Не удалось привязать устройство. Проверьте интернет и попробуйте снова.", "err");
         });
     }
 
@@ -769,25 +769,25 @@
           setBusy(false);
 
           if (!data) {
-            setStatus("Код не найден или уже истёк. Откройте новый код на телевизоре.", "err");
+            setStatus("Код не найден или уже истёк. Откройте новый код на устройстве.", "err");
             return;
           }
           if (data.data) {
-            setStatus("Этот код уже использован. Откройте новый на телевизоре.", "err");
+            setStatus("Этот код уже использован. Откройте новый на устройстве.", "err");
             return;
           }
           if (data.ts && Date.now() - Number(data.ts) > TTL) {
-            setStatus("Код истёк. Откройте новый на телевизоре.", "err");
+            setStatus("Код истёк. Откройте новый на устройстве.", "err");
             return;
           }
 
           state.device = "";
           state.legacy = true;
           state.legacyCode = code;
-          state.name = "Телевизор";
+          state.name = "Устройство";
           state.items = [];
           state.rev = 0;
-          renderEditor("Связь с телевизором", "Одноразовый код принят. Отправьте ссылки — они появятся на телевизоре.");
+          renderEditor("Связь с устройством", "Одноразовый код принят. Отправьте ссылки — они появятся на устройстве.");
           setStatus("Код принят. Можно отправлять плейлисты.", "ok");
         })
         .catch(function () {
@@ -817,16 +817,16 @@
         .then(function (data) {
           setBusy(false);
           if (!data) {
-            setStatus("Ключ не найден. Проверьте его на телевизоре или привяжите по коду.", "err");
+            setStatus("Ключ не найден. Проверьте его на устройстве или привяжите по коду.", "err");
             return;
           }
           var dev = parseDevice(data);
           if (!dev) {
-            setStatus("Не удалось прочитать плейлисты с телевизора.", "err");
+            setStatus("Не удалось прочитать плейлисты с устройства.", "err");
             return;
           }
           var devices = loadDevices();
-          devices[key] = { name: dev.name || "Телевизор", rev: dev.rev };
+          devices[key] = { name: dev.name || "Устройство", rev: dev.rev };
           saveDevices(devices);
           state.devices = devices;
           state.name = devices[key].name;
@@ -846,12 +846,12 @@
       state.device = id;
       state.legacy = false;
       state.legacyCode = "";
-      state.name = info.name || "Телевизор";
+      state.name = info.name || "Устройство";
       state.rev = Number(info.rev) || 0;
       state.items = [];
       rememberDevice(id);
 
-      renderEditor(deviceTitle(), "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
+      renderEditor(deviceTitle(), "Плейлисты хранятся на устройстве. Правьте список — изменения придут сами.");
       setStatus("Загружаю плейлисты…", "");
       loadDevice(id);
     }
@@ -879,10 +879,10 @@
           state.devices = devices;
 
           if (state.device === id) {
-            renderEditor(deviceTitle(), "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
-            setStatus(dev.items.length ? "Готово. Можно менять список." : "На телевизоре пока нет плейлистов — добавьте первый.", dev.items.length ? "" : "ok");
+            renderEditor(deviceTitle(), "Плейлисты хранятся на устройстве. Правьте список — изменения придут сами.");
+            setStatus(dev.items.length ? "Готово. Можно менять список." : "На устройстве пока нет плейлистов — добавьте первый.", dev.items.length ? "" : "ok");
             if (els.sync) {
-              els.sync.textContent = dev.updated ? "Телевизор обновлялся: " + formatDate(dev.updated) : "";
+              els.sync.textContent = dev.updated ? "Устройство обновлялся: " + formatDate(dev.updated) : "";
             }
           }
         })
@@ -921,9 +921,9 @@
         setStatus("Ссылка должна начинаться с http:// или https:// и быть без пробелов.", "err");
         return;
       }
-      // Пустой список — это удаление всех плейлистов, его тоже надо отправлять на телевизор.
+      // Пустой список — это удаление всех плейлистов, его тоже надо отправлять на устройство.
       if (!items.length && state.legacy) {
-        setStatus("Одноразовый код не может удалить все плейлисты. Привяжите телевизор по коду и ключу.", "err");
+        setStatus("Одноразовый код не может удалить все плейлисты. Привяжите устройство по коду и ключу.", "err");
         return;
       }
 
@@ -935,7 +935,7 @@
         return;
       }
 
-      // Свежий rev с сервера — чтобы телевизор точно принял изменения.
+      // Свежий rev с сервера — чтобы устройство точно принял изменения.
       fetch(deviceUrl(state.device), { cache: "no-store" })
         .then(function (response) {
           if (!response.ok) throw new Error("HTTP " + response.status);
@@ -947,7 +947,7 @@
           var payload = {
             rev: rev,
             updated: { ".sv": "timestamp" },
-            name: state.name || "Телевизор",
+            name: state.name || "Устройство",
             data: b64utf8(encodePayload(items))
           };
 
@@ -962,14 +962,14 @@
             state.items = items;
 
             var devices = loadDevices();
-            devices[state.device] = { name: state.name || "Телевизор", rev: rev };
+            devices[state.device] = { name: state.name || "Устройство", rev: rev };
             saveDevices(devices);
             state.devices = devices;
           });
         })
         .then(function () {
           setBusy(false);
-          setStatus("Отправлено! Плейлисты появятся на телевизоре через несколько секунд.", "ok");
+          setStatus("Отправлено! Плейлисты появятся на устройстве через несколько секунд.", "ok");
           if (els.sync) els.sync.textContent = "Последняя отправка: " + formatDate(Date.now());
         })
         .catch(function () {
@@ -992,7 +992,7 @@
         .then(function (response) {
           if (!response.ok) throw new Error("HTTP " + response.status);
           setBusy(false);
-          setStatus("Отправлено! Вернитесь к телевизору — плейлист появится и загрузится сам.", "ok");
+          setStatus("Отправлено! Вернитесь к устройству — плейлист появится и загрузится сам.", "ok");
         })
         .catch(function () {
           setBusy(false);
@@ -1004,7 +1004,7 @@
 
     function unlink(id) {
       if (!id) return;
-      if (!window.confirm("Отвязать этот телевизор? Плейлисты останутся на телевизоре, но сайт перестанет им управлять.")) {
+      if (!window.confirm("Отвязать этот устройство? Плейлисты останутся на устройстве, но сайт перестанет им управлять.")) {
         return;
       }
 
@@ -1020,7 +1020,7 @@
       }
       if (lastDevice() === id) rememberDevice("");
 
-      renderConnect("Телевизор отвязан. Чтобы вернуть управление, введите новый код с его экрана.", "ok");
+      renderConnect("Устройство отвязан. Чтобы вернуть управление, введите новый код с его экрана.", "ok");
     }
 
     /* ------------------------------ Старт ------------------------------- */
@@ -1033,7 +1033,7 @@
       // QR-код важнее сохранённого устройства.
       renderConnect("", "");
     } else if (preferred) {
-      state.name = state.devices[preferred].name || "Телевизор";
+      state.name = state.devices[preferred].name || "Устройство";
       openDevice(preferred);
     } else {
       renderConnect("", "");
