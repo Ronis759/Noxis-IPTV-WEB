@@ -817,6 +817,15 @@ code {
 }
 .link-add:hover { color: var(--text); }
 
+.link-pull {
+  width: 100%;
+  margin-top: 12px;
+}
+.link-pull-hint {
+  color: var(--accent) !important;
+  font-weight: 600;
+}
+
 .link-send {
   width: 100%;
   margin-top: 12px;

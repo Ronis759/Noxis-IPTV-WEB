@@ -184,8 +184,16 @@
       status: null,
       rows: null,
       sync: null,
-      input: null
+      input: null,
+      pull: null,
+      pullHint: null
     };
+
+    // Автообновление списка с устройства.
+    var pollTimer = null;
+    var POLL_MS = 10000;
+    var lastSeenRev = -1;
+    var pendingRemote = null;
 
     function setStatus(text, kind) {
       if (!els.status) return;
@@ -449,6 +457,121 @@
       }
     }
 
+    /* ------------------- Получение плейлистов с устройства ---------------- */
+
+    // Есть ли несохранённые правки: сравниваем то, что в полях, с загруженным списком.
+    function isDirty() {
+      if (!els.rows || !state.device || state.legacy) return false;
+      var cur = collect();
+      if (!cur) return true;   // некорректная ссылка — тоже считаем правкой
+      var a = state.items.map(function (i) { return i.name + "\t" + i.url + "\t" + i.epg; }).join("\n");
+      var b = cur.map(function (i) { return i.name + "\t" + i.url + "\t" + i.epg; }).join("\n");
+      return a !== b;
+    }
+
+    // Пользователь сейчас редактирует поле — автообновление мешать не должно.
+    function editingNow() {
+      if (!els.rows) return false;
+      var active = document.activeElement;
+      return !!(active && els.rows.contains(active) && active.tagName === "INPUT");
+    }
+
+    function showPullHint(text) {
+      if (!els.pullHint) return;
+      els.pullHint.textContent = text || "";
+      els.pullHint.style.display = text ? "" : "none";
+    }
+
+    // Перерисовать строки из списка.items (без обращения к серверу).
+    function applyItems(items) {
+      state.items = items;
+      if (!els.rows) return;
+      els.rows.innerHTML = "";
+      var list = items && items.length ? items.slice(0, MAX) : [{ name: "", url: "", epg: "" }];
+      list.forEach(function (item) { addRow(item.name || "", item.url || "", item.epg || ""); });
+      showPullHint("");
+      lastSeenRev = state.rev;
+      pendingRemote = null;
+    }
+
+    // Принудительно забрать плейлисты с устройства.
+    function pullFromDevice(force) {
+      if (!state.device || state.legacy || state.busy) return;
+      if (!force && isDirty()) {
+        if (!window.confirm("Несохранённые изменения будут потеряны. Получить плейлисты с устройства?")) return;
+      }
+      fetch(deviceUrl(state.device), { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (data) {
+          var dev = parseDevice(data);
+          if (!dev) throw new Error("bad data");
+          state.rev = Math.max(state.rev, dev.rev);
+          state.name = dev.name || state.name;
+          lastSeenRev = dev.rev;
+          applyItems(dev.items);
+          var devices = loadDevices();
+          devices[state.device] = { name: state.name, rev: state.rev };
+          saveDevices(devices);
+          state.devices = devices;
+          var title = document.querySelector(".link-card__title");
+          if (title) title.textContent = deviceTitle();
+          if (els.sync) els.sync.textContent = dev.updated ? "Устройство обновлялось: " + formatDate(dev.updated) : "";
+          setStatus(dev.items.length ? "Получено с устройства: " + dev.items.length + " плейлист(ов)." : "На устройстве пока нет плейлистов.", "ok");
+        })
+        .catch(function () { setStatus("Не удалось получить плейлисты с устройства.", "err"); });
+    }
+
+    // Тихий опрос: если на устройстве новый rev — обновляем, но не мешаем вводу.
+    function pollDevice() {
+      if (!state.device || state.legacy || state.busy || document.hidden) return;
+      if (editingNow() || isDirty()) {
+        // Пока редактируем — только проверяем rev и показываем подсказку.
+        fetch(deviceUrl(state.device), { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            var dev = data && parseDevice(data);
+            if (dev && dev.rev > state.rev) {
+              pendingRemote = dev;
+              showPullHint("На устройстве появились новые плейлисты — нажмите «Получить с устройства».");
+            }
+          })
+          .catch(function () {});
+        return;
+      }
+      fetch(deviceUrl(state.device), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var dev = data && parseDevice(data);
+          if (!dev || dev.rev <= state.rev) return;
+          if (dev.rev === lastSeenRev) return;
+          state.rev = dev.rev;
+          lastSeenRev = dev.rev;
+          if (dev.name) state.name = dev.name;
+          applyItems(dev.items);
+          var devices = loadDevices();
+          devices[state.device] = { name: state.name, rev: state.rev };
+          saveDevices(devices);
+          state.devices = devices;
+          var title = document.querySelector(".link-card__title");
+          if (title) title.textContent = deviceTitle();
+          if (els.sync) els.sync.textContent = dev.updated ? "Устройство обновлялось: " + formatDate(dev.updated) : "";
+        })
+        .catch(function () {});
+    }
+
+    function startPolling() {
+      stopPolling();
+      pollTimer = window.setInterval(pollDevice, POLL_MS);
+      document.addEventListener("visibilitychange", onVisibility);
+    }
+    function stopPolling() {
+      if (pollTimer !== null) { window.clearInterval(pollTimer); pollTimer = null; }
+      document.removeEventListener("visibilitychange", onVisibility);
+    }
+    function onVisibility() {
+      if (!document.hidden) pollDevice();
+    }
+
     function renderEditor(title, subtitle) {
       root.innerHTML = "";
 
@@ -551,6 +674,27 @@
         if (input) input.focus();
       });
       body.appendChild(addBtn);
+
+      if (!state.legacy && state.device) {
+        var pullBtn = document.createElement("button");
+        pullBtn.type = "button";
+        pullBtn.className = "btn btn-ghost link-pull";
+        pullBtn.setAttribute("data-busy-disable", "");
+        pullBtn.textContent = "⇩  Получить с устройства";
+        pullBtn.addEventListener("click", function () { pullFromDevice(false); });
+        body.appendChild(pullBtn);
+        els.pull = pullBtn;
+
+        var pullHint = document.createElement("p");
+        pullHint.className = "link-card__hint link-pull-hint";
+        pullHint.style.display = "none";
+        body.appendChild(pullHint);
+        els.pullHint = pullHint;
+        if (pendingRemote) showPullHint("На устройстве появились новые плейлисты — нажмите «Получить с устройства».");
+      } else {
+        els.pull = null;
+        els.pullHint = null;
+      }
 
       var sendBtn = document.createElement("button");
       sendBtn.type = "button";
@@ -851,9 +995,12 @@
       state.items = [];
       rememberDevice(id);
 
+      lastSeenRev = state.rev;
+      pendingRemote = null;
       renderEditor(deviceTitle(), "Плейлисты хранятся на устройстве. Правьте список — изменения придут сами.");
       setStatus("Загружаю плейлисты…", "");
       loadDevice(id);
+      startPolling();
     }
 
     function loadDevice(id) {
@@ -870,6 +1017,8 @@
           }
 
           state.rev = Math.max(state.rev, dev.rev);
+          lastSeenRev = dev.rev;
+          pendingRemote = null;
           state.name = dev.name || state.name;
           state.items = dev.items;
 
@@ -959,6 +1108,8 @@
           }).then(function (response) {
             if (!response.ok) throw new Error("HTTP " + response.status);
             state.rev = rev;
+            lastSeenRev = rev;
+            pendingRemote = null;
             state.items = items;
 
             var devices = loadDevices();
@@ -1007,6 +1158,7 @@
       if (!window.confirm("Отвязать этот устройство? Плейлисты останутся на устройстве, но сайт перестанет им управлять.")) {
         return;
       }
+      stopPolling();
 
       var devices = loadDevices();
       delete devices[id];
