@@ -247,6 +247,67 @@
 
     /* --------------------------- Экран: код ----------------------------- */
 
+    /** Список сохранённых устройств — показывается и на экране ввода кода, и в редакторе. */
+    function renderSavedList(body) {
+      var ids = Object.keys(state.devices);
+      if (!ids.length) return null;
+      var saved = document.createElement("div");
+      saved.className = "link-saved";
+
+      var title = document.createElement("p");
+      title.className = "link-saved__title";
+      title.textContent = "Сохранённые устройства";
+      saved.appendChild(title);
+
+      var list = document.createElement("div");
+      list.className = "link-saved__list";
+
+      ids.forEach(function (id) {
+        var info = state.devices[id] || {};
+        var row = document.createElement("div");
+        row.className = "link-saved__row" + (state.device === id ? " is-active" : "");
+
+        var deviceIcon = document.createElement("span");
+        deviceIcon.className = "link-saved__icon";
+        deviceIcon.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9 21h6M12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>";
+
+        var nameWrap = document.createElement("span");
+        nameWrap.className = "link-saved__meta";
+        var name = document.createElement("span");
+        name.className = "link-saved__name";
+        name.textContent = info.name || "Устройство";
+        var idLine = document.createElement("span");
+        idLine.className = "link-saved__id";
+        idLine.textContent = groupKey(id);
+        nameWrap.appendChild(name);
+        nameWrap.appendChild(idLine);
+
+        var open = document.createElement("button");
+        open.type = "button";
+        open.className = "btn btn-small btn-ghost";
+        open.textContent = state.device === id ? "Открыто" : "Открыть";
+        if (state.device === id) open.disabled = true;
+        open.addEventListener("click", function () { openDevice(id); });
+
+        var forget = document.createElement("button");
+        forget.type = "button";
+        forget.className = "link-saved__forget";
+        forget.setAttribute("aria-label", "Отвязать " + (info.name || "устройство"));
+        forget.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>";
+        forget.addEventListener("click", function () { unlink(id); });
+
+        row.appendChild(deviceIcon);
+        row.appendChild(nameWrap);
+        row.appendChild(open);
+        row.appendChild(forget);
+        list.appendChild(row);
+      });
+
+      saved.appendChild(list);
+      body.appendChild(saved);
+      return saved;
+    }
+
     function renderConnect(message, kind) {
       root.innerHTML = "";
 
@@ -348,62 +409,7 @@
 
       body.appendChild(helpLine());
 
-      var ids = Object.keys(state.devices);
-      if (ids.length) {
-        var saved = document.createElement("div");
-        saved.className = "link-saved";
-
-        var title = document.createElement("p");
-        title.className = "link-saved__title";
-        title.textContent = "Сохранённые устройства";
-        saved.appendChild(title);
-
-        var list = document.createElement("div");
-        list.className = "link-saved__list";
-
-        ids.forEach(function (id) {
-          var info = state.devices[id] || {};
-          var row = document.createElement("div");
-          row.className = "link-saved__row";
-
-          var deviceIcon = document.createElement("span");
-          deviceIcon.className = "link-saved__icon";
-          deviceIcon.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9 21h6M12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>";
-
-          var nameWrap = document.createElement("span");
-          nameWrap.className = "link-saved__meta";
-          var name = document.createElement("span");
-          name.className = "link-saved__name";
-          name.textContent = info.name || "Устройство";
-          var idLine = document.createElement("span");
-          idLine.className = "link-saved__id";
-          idLine.textContent = groupKey(id);
-          nameWrap.appendChild(name);
-          nameWrap.appendChild(idLine);
-
-          var open = document.createElement("button");
-          open.type = "button";
-          open.className = "btn btn-small btn-ghost";
-          open.textContent = "Открыть";
-          open.addEventListener("click", function () { openDevice(id); });
-
-          var forget = document.createElement("button");
-          forget.type = "button";
-          forget.className = "link-saved__forget";
-          forget.setAttribute("aria-label", "Отвязать " + (info.name || "устройство"));
-          forget.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6 6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>";
-          forget.addEventListener("click", function () { unlink(id); });
-
-          row.appendChild(deviceIcon);
-          row.appendChild(nameWrap);
-          row.appendChild(open);
-          row.appendChild(forget);
-          list.appendChild(row);
-        });
-
-        saved.appendChild(list);
-        body.appendChild(saved);
-      }
+      renderSavedList(body);
 
       var foot = document.createElement("p");
       foot.className = "link-card__foot";
@@ -735,6 +741,9 @@
         unlinkBtn.addEventListener("click", function () { unlink(state.device); });
         body.appendChild(unlinkBtn);
       }
+
+      // Список сохранённых устройств остаётся видимым и в редакторе.
+      renderSavedList(body);
 
       root.appendChild(body);
       if (state.busy) setBusy(true);
