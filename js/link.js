@@ -47,13 +47,6 @@
     return s.replace(/(.{4})(?=.)/g, "$1-");
   }
 
-  function hostOf(url) {
-    var s = String(url || "");
-    try { return new URL(s).host || s; } catch (e) {
-      return s.replace(/^https?:\/\//i, "").split("/")[0] || s;
-    }
-  }
-
   function validUrl(raw) {
     var s = String(raw || "").trim();
     if (s.length < 8 || s.length > 2048) return false;
@@ -173,8 +166,6 @@
       items: [],
       legacy: false,
       legacyCode: "",
-      pendingCode: "",
-      pendingId: "",
       busy: false
     };
 
@@ -715,9 +706,15 @@
             return;
           }
 
-          // Новый телевизор сообщает свой постоянный ID — сначала показываем, что на нём установлено.
+          // Код от телевизора: сразу открываем его устройство — как при входе по ключу.
           if (validId(data.tv)) {
-            previewDevice(code, data.tv);
+            setBusy(false);
+            var devices = loadDevices();
+            devices[data.tv] = { name: data.name || "Телевизор" };
+            saveDevices(devices);
+            state.devices = devices;
+            state.name = devices[data.tv].name;
+            openDevice(data.tv);
             return;
           }
 
@@ -798,166 +795,6 @@
         .catch(function () {
           setBusy(false);
           setStatus("Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
-        });
-    }
-
-    /* --------------------------- Экран: превью --------------------------- */
-
-    /** Новый телевизор: читаем его имя и уже установленные плейлисты и показываем до привязки. */
-    function previewDevice(code, tv) {
-      fetch(deviceUrl(tv), { cache: "no-store" })
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return response.json();
-        })
-        .then(function (data) {
-          var dev = parseDevice(data) || { rev: 0, name: "", updated: 0, items: [] };
-          state.pendingCode = code;
-          state.pendingId = tv;
-          state.name = dev.name || "Телевизор";
-          setBusy(false);
-          renderPreview(dev);
-        })
-        .catch(function () {
-          setBusy(false);
-          setStatus("Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
-        });
-    }
-
-    function renderPreview(dev) {
-      root.innerHTML = "";
-
-      root.appendChild(renderHead(
-        state.name || "Найден телевизор",
-        "Проверьте, что это ваш телевизор, и привяжите его к этому браузеру.",
-        false
-      ));
-
-      var body = document.createElement("div");
-      body.className = "link-card__body";
-
-      var bar = document.createElement("div");
-      bar.className = "link-device";
-
-      var avatar = document.createElement("span");
-      avatar.className = "link-device__icon";
-      avatar.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9 21h6M12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>";
-
-      var meta = document.createElement("div");
-      meta.className = "link-device__meta";
-      var name = document.createElement("strong");
-      name.textContent = state.name || "Телевизор";
-      var id = document.createElement("span");
-      id.className = "link-device__id";
-      id.textContent = "Ключ " + groupKey(state.pendingId);
-      meta.appendChild(name);
-      meta.appendChild(id);
-      bar.appendChild(avatar);
-      bar.appendChild(meta);
-      body.appendChild(bar);
-
-      var count = document.createElement("p");
-      count.className = "link-preview__count";
-      count.textContent = dev.items.length
-        ? "На телевизоре уже установлено плейлистов: " + dev.items.length + "."
-        : "На телевизоре пока нет плейлистов — добавите их после привязки.";
-      body.appendChild(count);
-
-      if (dev.items.length) {
-        var list = document.createElement("div");
-        list.className = "link-preview__list";
-        dev.items.forEach(function (item) {
-          var row = document.createElement("div");
-          row.className = "link-preview__row";
-          var title = document.createElement("span");
-          title.className = "link-preview__name";
-          title.textContent = item.name || hostOf(item.url);
-          var host = document.createElement("span");
-          host.className = "link-preview__host";
-          host.textContent = hostOf(item.url);
-          row.appendChild(title);
-          row.appendChild(host);
-          list.appendChild(row);
-        });
-        body.appendChild(list);
-      }
-
-      var ok = document.createElement("button");
-      ok.type = "button";
-      ok.className = "btn btn-accent btn-large link-send";
-      ok.textContent = "Привязать этот телевизор";
-      ok.setAttribute("data-busy-disable", "");
-      ok.addEventListener("click", confirmPair);
-      body.appendChild(ok);
-
-      var other = document.createElement("button");
-      other.type = "button";
-      other.className = "btn btn-ghost link-add";
-      other.textContent = "Ввести другой код";
-      other.addEventListener("click", function () {
-        state.pendingCode = "";
-        state.pendingId = "";
-        renderConnect("", "");
-      });
-      body.appendChild(other);
-
-      var status = document.createElement("p");
-      status.className = "link-status";
-      status.setAttribute("role", "status");
-      body.appendChild(status);
-      els.status = status;
-
-      var hint = document.createElement("p");
-      hint.className = "link-card__foot";
-      hint.textContent = "После привязки список плейлистов будет синхронизироваться в обе стороны.";
-      body.appendChild(hint);
-
-      root.appendChild(body);
-    }
-
-    function confirmPair() {
-      if (state.busy) return;
-      var code = state.pendingCode;
-      var tv = state.pendingId;
-      if (!code || !validId(tv)) {
-        renderConnect("Введите код ещё раз.", "");
-        return;
-      }
-
-      setBusy(true);
-      setStatus("Привязываю…", "");
-
-      // PATCH не стирает поля tv/name в коде, а только сообщает телевизору, что браузер готов.
-      fetch(pairUrl(code) + "?print=silent", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json; charset=utf-8" },
-        cache: "no-store",
-        body: JSON.stringify({ ts: { ".sv": "timestamp" }, device: tv })
-      })
-        .then(function (response) {
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          return fetch(deviceUrl(tv), { cache: "no-store" });
-        })
-        .then(function (response) {
-          return response.ok ? response.json() : null;
-        })
-        .then(function (data) {
-          var dev = parseDevice(data) || { rev: 0, name: state.name, items: [] };
-          var devices = loadDevices();
-          devices[tv] = { name: dev.name || state.name || "Телевизор", rev: dev.rev };
-          saveDevices(devices);
-          state.devices = devices;
-          state.rev = dev.rev;
-          state.items = dev.items;
-          state.name = devices[tv].name;
-          state.pendingCode = "";
-          state.pendingId = "";
-          setBusy(false);
-          openDevice(tv);
-        })
-        .catch(function () {
-          setBusy(false);
-          setStatus("Не удалось привязать телевизор. Проверьте интернет и попробуйте снова.", "err");
         });
     }
 
