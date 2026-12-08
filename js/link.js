@@ -36,6 +36,24 @@
     return true;
   }
 
+  // Ключ устройства: те же 16 символов, что и ID. Разрешаем вводить с дефисами и пробелами.
+  function cleanKey(raw) {
+    return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  function groupKey(id) {
+    var s = String(id || "");
+    if (!validId(s)) return s;
+    return s.replace(/(.{4})(?=.)/g, "$1-");
+  }
+
+  function hostOf(url) {
+    var s = String(url || "");
+    try { return new URL(s).host || s; } catch (e) {
+      return s.replace(/^https?:\/\//i, "").split("/")[0] || s;
+    }
+  }
+
   function validUrl(raw) {
     var s = String(raw || "").trim();
     if (s.length < 8 || s.length > 2048) return false;
@@ -155,6 +173,8 @@
       items: [],
       legacy: false,
       legacyCode: "",
+      pendingCode: "",
+      pendingId: "",
       busy: false
     };
 
@@ -276,6 +296,47 @@
 
       body.appendChild(form);
 
+      // Вход по постоянному ключу — для второго браузера, без нового кода с телевизора.
+      var keyForm = document.createElement("form");
+      keyForm.className = "link-form link-form--key";
+      keyForm.setAttribute("novalidate", "");
+
+      var keyLabel = document.createElement("p");
+      keyLabel.className = "link-saved__title";
+      keyLabel.textContent = "Уже привязан? Войти по ключу";
+
+      var keyInput = document.createElement("input");
+      keyInput.className = "link-code link-code--key";
+      keyInput.type = "text";
+      keyInput.inputMode = "text";
+      keyInput.autocomplete = "off";
+      keyInput.autocapitalize = "characters";
+      keyInput.spellcheck = false;
+      keyInput.maxLength = 19;
+      keyInput.placeholder = "ABCD-EFGH-JKMN-PQRS";
+      keyInput.setAttribute("aria-label", "Ключ устройства");
+      keyInput.setAttribute("data-busy-disable", "");
+
+      var keySubmit = document.createElement("button");
+      keySubmit.className = "btn btn-ghost btn-large link-submit";
+      keySubmit.type = "submit";
+      keySubmit.textContent = "Войти";
+      keySubmit.setAttribute("data-busy-disable", "");
+
+      keyForm.appendChild(keyLabel);
+      keyForm.appendChild(keyInput);
+      keyForm.appendChild(keySubmit);
+
+      keyInput.addEventListener("input", function () {
+        keyInput.value = cleanKey(keyInput.value).slice(0, 16);
+      });
+      keyForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        enterKey(keyInput.value);
+      });
+
+      body.appendChild(keyForm);
+
       var status = document.createElement("p");
       status.className = "link-status";
       status.setAttribute("role", "status");
@@ -312,7 +373,7 @@
 
           var name = document.createElement("span");
           name.className = "link-saved__name";
-          name.textContent = info.name || "Noxis IPTV";
+          name.textContent = info.name || "Телевизор";
 
           var open = document.createElement("button");
           open.type = "button";
@@ -367,6 +428,36 @@
 
     /* -------------------------- Экран: пульт ---------------------------- */
 
+    function deviceTitle() {
+      return state.name || "Ваш телевизор";
+    }
+
+    function copyKey(id, btn) {
+      var text = groupKey(id);
+      var done = function () {
+        if (!btn) return;
+        var old = btn.textContent;
+        btn.textContent = "Скопировано";
+        setTimeout(function () { if (btn) btn.textContent = old; }, 1600);
+      };
+      var fallback = function () {
+        var area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try { document.execCommand("copy"); done(); } catch (e) { /* без буфера */ }
+        document.body.removeChild(area);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
     function renderEditor(title, subtitle) {
       root.innerHTML = "";
 
@@ -386,7 +477,7 @@
       meta.className = "link-device__meta";
 
       var name = document.createElement("strong");
-      name.textContent = state.name || "Noxis IPTV";
+      name.textContent = state.name || "Телевизор";
 
       var id = document.createElement("span");
       id.className = "link-device__id";
@@ -405,6 +496,40 @@
       bar.appendChild(meta);
       bar.appendChild(switchBtn);
       body.appendChild(bar);
+
+      if (!state.legacy && state.device) {
+        var keyBox = document.createElement("div");
+        keyBox.className = "link-key";
+
+        var keyText = document.createElement("div");
+        keyText.className = "link-key__text";
+
+        var keyLabel = document.createElement("span");
+        keyLabel.className = "link-key__label";
+        keyLabel.textContent = "Ключ устройства";
+
+        var keyValue = document.createElement("code");
+        keyValue.className = "link-key__value";
+        keyValue.textContent = groupKey(state.device);
+
+        keyText.appendChild(keyLabel);
+        keyText.appendChild(keyValue);
+
+        var copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "btn btn-small btn-ghost";
+        copyBtn.textContent = "Копировать";
+        copyBtn.addEventListener("click", function () { copyKey(state.device, copyBtn); });
+
+        keyBox.appendChild(keyText);
+        keyBox.appendChild(copyBtn);
+        body.appendChild(keyBox);
+
+        var keyWarn = document.createElement("p");
+        keyWarn.className = "link-card__hint";
+        keyWarn.textContent = "По этому ключу можно войти с любого браузера. Никому его не показывайте: он даёт доступ к плейлистам.";
+        body.appendChild(keyWarn);
+      }
 
       if (state.legacy) {
         var legacyNote = document.createElement("p");
@@ -564,29 +689,35 @@
           return response.json();
         })
         .then(function (data) {
-          if (data && data.device && validId(data.device)) {
-            setBusy(false);
-            var devices = loadDevices();
-            if (!devices[data.device]) {
-              devices[data.device] = { name: data.name || "Noxis IPTV" };
-              saveDevices(devices);
-              state.devices = devices;
-            }
-            state.name = devices[data.device].name || data.name || "Noxis IPTV";
-            setBusy(false);
-            openDevice(data.device);
+          if (!data) {
+            // Телевизор со старой версией приложения — одноразовый код.
+            checkLegacy(code);
             return;
           }
 
-          if (data && data.ts && Date.now() - Number(data.ts) > TTL) {
+          if (data.ts && Date.now() - Number(data.ts) > TTL) {
             setBusy(false);
             setStatus("Код истёк. Откройте новый код на телевизоре.", "err");
             return;
           }
 
-          if (!data) {
-            // Телевизор со старой версией приложения — одноразовый код.
-            checkLegacy(code);
+          // Код уже принял браузер (например, старая версия сайта) — открываем устройство.
+          if (validId(data.device)) {
+            setBusy(false);
+            var devices = loadDevices();
+            if (!devices[data.device]) {
+              devices[data.device] = { name: data.name || "Телевизор" };
+              saveDevices(devices);
+              state.devices = devices;
+            }
+            state.name = devices[data.device].name || data.name || "Телевизор";
+            openDevice(data.device);
+            return;
+          }
+
+          // Новый телевизор сообщает свой постоянный ID — сначала показываем, что на нём установлено.
+          if (validId(data.tv)) {
+            previewDevice(code, data.tv);
             return;
           }
 
@@ -620,7 +751,7 @@
         })
         .then(function (data) {
           var devices = loadDevices();
-          devices[id] = { name: (data && data.name) || "Noxis IPTV" };
+          devices[id] = { name: (data && data.name) || "Телевизор" };
           saveDevices(devices);
           state.devices = devices;
           state.name = devices[id].name;
@@ -670,7 +801,208 @@
         });
     }
 
-    /* ---------------------------- Устройство ---------------------------- */
+    /* --------------------------- Экран: превью --------------------------- */
+
+    /** Новый телевизор: читаем его имя и уже установленные плейлисты и показываем до привязки. */
+    function previewDevice(code, tv) {
+      fetch(deviceUrl(tv), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          var dev = parseDevice(data) || { rev: 0, name: "", updated: 0, items: [] };
+          state.pendingCode = code;
+          state.pendingId = tv;
+          state.name = dev.name || "Телевизор";
+          setBusy(false);
+          renderPreview(dev);
+        })
+        .catch(function () {
+          setBusy(false);
+          setStatus("Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
+        });
+    }
+
+    function renderPreview(dev) {
+      root.innerHTML = "";
+
+      root.appendChild(renderHead(
+        state.name || "Найден телевизор",
+        "Проверьте, что это ваш телевизор, и привяжите его к этому браузеру.",
+        false
+      ));
+
+      var body = document.createElement("div");
+      body.className = "link-card__body";
+
+      var bar = document.createElement("div");
+      bar.className = "link-device";
+
+      var avatar = document.createElement("span");
+      avatar.className = "link-device__icon";
+      avatar.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M9 21h6M12 17v4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>";
+
+      var meta = document.createElement("div");
+      meta.className = "link-device__meta";
+      var name = document.createElement("strong");
+      name.textContent = state.name || "Телевизор";
+      var id = document.createElement("span");
+      id.className = "link-device__id";
+      id.textContent = "Ключ " + groupKey(state.pendingId);
+      meta.appendChild(name);
+      meta.appendChild(id);
+      bar.appendChild(avatar);
+      bar.appendChild(meta);
+      body.appendChild(bar);
+
+      var count = document.createElement("p");
+      count.className = "link-preview__count";
+      count.textContent = dev.items.length
+        ? "На телевизоре уже установлено плейлистов: " + dev.items.length + "."
+        : "На телевизоре пока нет плейлистов — добавите их после привязки.";
+      body.appendChild(count);
+
+      if (dev.items.length) {
+        var list = document.createElement("div");
+        list.className = "link-preview__list";
+        dev.items.forEach(function (item) {
+          var row = document.createElement("div");
+          row.className = "link-preview__row";
+          var title = document.createElement("span");
+          title.className = "link-preview__name";
+          title.textContent = item.name || hostOf(item.url);
+          var host = document.createElement("span");
+          host.className = "link-preview__host";
+          host.textContent = hostOf(item.url);
+          row.appendChild(title);
+          row.appendChild(host);
+          list.appendChild(row);
+        });
+        body.appendChild(list);
+      }
+
+      var ok = document.createElement("button");
+      ok.type = "button";
+      ok.className = "btn btn-accent btn-large link-send";
+      ok.textContent = "Привязать этот телевизор";
+      ok.setAttribute("data-busy-disable", "");
+      ok.addEventListener("click", confirmPair);
+      body.appendChild(ok);
+
+      var other = document.createElement("button");
+      other.type = "button";
+      other.className = "btn btn-ghost link-add";
+      other.textContent = "Ввести другой код";
+      other.addEventListener("click", function () {
+        state.pendingCode = "";
+        state.pendingId = "";
+        renderConnect("", "");
+      });
+      body.appendChild(other);
+
+      var status = document.createElement("p");
+      status.className = "link-status";
+      status.setAttribute("role", "status");
+      body.appendChild(status);
+      els.status = status;
+
+      var hint = document.createElement("p");
+      hint.className = "link-card__foot";
+      hint.textContent = "После привязки список плейлистов будет синхронизироваться в обе стороны.";
+      body.appendChild(hint);
+
+      root.appendChild(body);
+    }
+
+    function confirmPair() {
+      if (state.busy) return;
+      var code = state.pendingCode;
+      var tv = state.pendingId;
+      if (!code || !validId(tv)) {
+        renderConnect("Введите код ещё раз.", "");
+        return;
+      }
+
+      setBusy(true);
+      setStatus("Привязываю…", "");
+
+      // PATCH не стирает поля tv/name в коде, а только сообщает телевизору, что браузер готов.
+      fetch(pairUrl(code) + "?print=silent", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        cache: "no-store",
+        body: JSON.stringify({ ts: { ".sv": "timestamp" }, device: tv })
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return fetch(deviceUrl(tv), { cache: "no-store" });
+        })
+        .then(function (response) {
+          return response.ok ? response.json() : null;
+        })
+        .then(function (data) {
+          var dev = parseDevice(data) || { rev: 0, name: state.name, items: [] };
+          var devices = loadDevices();
+          devices[tv] = { name: dev.name || state.name || "Телевизор", rev: dev.rev };
+          saveDevices(devices);
+          state.devices = devices;
+          state.rev = dev.rev;
+          state.items = dev.items;
+          state.name = devices[tv].name;
+          state.pendingCode = "";
+          state.pendingId = "";
+          setBusy(false);
+          openDevice(tv);
+        })
+        .catch(function () {
+          setBusy(false);
+          setStatus("Не удалось привязать телевизор. Проверьте интернет и попробуйте снова.", "err");
+        });
+    }
+
+    /* ---------------------------- Вход по ключу -------------------------- */
+
+    function enterKey(raw) {
+      if (state.busy) return;
+      var key = cleanKey(raw);
+      if (!validId(key)) {
+        setStatus("Ключ — 16 символов: буквы и цифры (можно с дефисами).", "err");
+        return;
+      }
+
+      setBusy(true);
+      setStatus("Проверяю ключ…", "");
+
+      fetch(deviceUrl(key), { cache: "no-store" })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.json();
+        })
+        .then(function (data) {
+          setBusy(false);
+          if (!data) {
+            setStatus("Ключ не найден. Проверьте его на телевизоре или привяжите по коду.", "err");
+            return;
+          }
+          var dev = parseDevice(data);
+          if (!dev) {
+            setStatus("Не удалось прочитать плейлисты с телевизора.", "err");
+            return;
+          }
+          var devices = loadDevices();
+          devices[key] = { name: dev.name || "Телевизор", rev: dev.rev };
+          saveDevices(devices);
+          state.devices = devices;
+          state.name = devices[key].name;
+          openDevice(key);
+        })
+        .catch(function () {
+          setBusy(false);
+          setStatus("Нет связи с сервером. Проверьте интернет и попробуйте снова.", "err");
+        });
+    }
+
 
     function openDevice(id) {
       if (!validId(id)) return;
@@ -679,12 +1011,12 @@
       state.device = id;
       state.legacy = false;
       state.legacyCode = "";
-      state.name = info.name || "Noxis IPTV";
+      state.name = info.name || "Телевизор";
       state.rev = Number(info.rev) || 0;
       state.items = [];
       rememberDevice(id);
 
-      renderEditor("Ваш телевизор", "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
+      renderEditor(deviceTitle(), "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
       setStatus("Загружаю плейлисты…", "");
       loadDevice(id);
     }
@@ -712,7 +1044,7 @@
           state.devices = devices;
 
           if (state.device === id) {
-            renderEditor("Ваш телевизор", "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
+            renderEditor(deviceTitle(), "Плейлисты хранятся на телевизоре. Правьте список — изменения придут сами.");
             setStatus(dev.items.length ? "Готово. Можно менять список." : "На телевизоре пока нет плейлистов — добавьте первый.", dev.items.length ? "" : "ok");
             if (els.sync) {
               els.sync.textContent = dev.updated ? "Телевизор обновлялся: " + formatDate(dev.updated) : "";
@@ -779,7 +1111,7 @@
           var payload = {
             rev: rev,
             updated: { ".sv": "timestamp" },
-            name: state.name || "Noxis IPTV",
+            name: state.name || "Телевизор",
             data: b64utf8(encodePayload(items))
           };
 
@@ -794,7 +1126,7 @@
             state.items = items;
 
             var devices = loadDevices();
-            devices[state.device] = { name: state.name || "Noxis IPTV", rev: rev };
+            devices[state.device] = { name: state.name || "Телевизор", rev: rev };
             saveDevices(devices);
             state.devices = devices;
           });
@@ -865,7 +1197,7 @@
       // QR-код важнее сохранённого устройства.
       renderConnect("", "");
     } else if (preferred) {
-      state.name = state.devices[preferred].name || "Noxis IPTV";
+      state.name = state.devices[preferred].name || "Телевизор";
       openDevice(preferred);
     } else {
       renderConnect("", "");
