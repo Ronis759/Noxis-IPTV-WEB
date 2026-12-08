@@ -299,7 +299,7 @@ code {
 .hero {
   position: relative;
   padding: clamp(44px, 7vw, 88px) 0 0;
-  overflow-x: clip;
+  overflow: hidden;
 }
 
 .hero::before {
@@ -327,12 +327,11 @@ code {
 
 .hero-inner {
   position: relative;
-  display: block;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
+  gap: clamp(32px, 5vw, 68px);
+  align-items: center;
   padding-bottom: clamp(34px, 5vw, 56px);
-}
-
-.hero-copy {
-  max-width: 760px;
 }
 
 .eyebrow {
@@ -406,15 +405,9 @@ code {
 
 .hero-link {
   position: relative;
-  width: 100vw;
-  max-width: none;
-  margin: clamp(28px, 4vw, 44px) 0 0;
-  margin-left: calc(50% - 50vw);
-}
-.hero-link .link-card {
-  border-radius: 0;
-  border-left: 0;
-  border-right: 0;
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
 }
 .hero-link::before {
   content: "";
@@ -1434,7 +1427,9 @@ body.lb-open { overflow: hidden; }
 
 @media (max-width: 1000px) {
   .cards { grid-template-columns: repeat(2, 1fr); }
+  .hero-inner { grid-template-columns: 1fr; gap: 38px; }
   .hero-copy { max-width: 640px; }
+  .hero-link { max-width: 560px; justify-self: start; }
   .steps { grid-template-columns: 1fr; }
 }
 
