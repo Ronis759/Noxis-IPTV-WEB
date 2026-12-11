@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Noxis — статистика установок</title>
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; margin: 0; padding: 28px 18px 60px; }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 22px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .card .n { font-size: 30px; font-weight: 700; color: var(--accent); }
+  .card .l { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; background: var(--surface-2); }
+  tr:last-child td { border-bottom: none; }
+  .id { font-family: monospace; letter-spacing: .5px; }
+  .ver { color: var(--teal); }
+  .err { color: var(--err); }
+  input[type=search] { width: 100%; box-sizing: border-box; margin-bottom: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--bg-3); color: var(--text); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Noxis IPTV — статистика установок</h1>
+  <div class="sub">Страница без ссылок с сайта. Данные анонимны: ID, версия, модель/Андроид, даты.</div>
+  <div id="status" class="err"></div>
+  <div class="cards" id="cards"></div>
+  <input type="search" id="q" placeholder="Поиск по версии / модели / ID">
+  <table id="tbl">
+    <thead><tr><th>ID</th><th>Версия</th><th>Устройство</th><th>Первый запуск</th><th>Последняя активность</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<script>
+(function () {
+  "use strict";
+  var BASE = "https://noxis-backup-default-rtdb.europe-west1.firebasedatabase.app";
+  var URL = BASE + "/installs.json";
+  var rows = [], filtered = [];
+
+  function fmt(ms) {
+    if (!ms) return "—";
+    try { return new Date(Number(ms)).toLocaleString("ru-RU"); } catch (e) { return String(ms); }
+  }
+  function shortId(id) { return String(id || "").replace(/(.{4})(?=.)/g, "$1-"); }
+
+  function render() {
+    var q = (document.getElementById("q").value || "").trim().toLowerCase();
+    filtered = rows.filter(function (r) {
+      if (!q) return true;
+      return [r.id, r.version, r.model, r.android].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    filtered.sort(function (a, b) { return (b.last || 0) - (a.last || 0); });
+
+    var now = Date.now(), m30 = now - 30 * 86400000, m7 = now - 7 * 86400000;
+    var active30 = rows.filter(function (r) { return (r.last || 0) >= m30; }).length;
+    var active7 = rows.filter(function (r) { return (r.last || 0) >= m7; }).length;
+    var byVer = {};
+    rows.forEach(function (r) { byVer[r.version || "?"] = (byVer[r.version || "?"] || 0) + 1; });
+    var verTop = Object.keys(byVer).sort(function (a, b) { return byVer[b] - byVer[a]; }).slice(0, 5)
+      .map(function (v) { return v + ": " + byVer[v]; }).join(" · ");
+
+    document.getElementById("cards").innerHTML =
+      '<div class="card"><div class="n">' + rows.length + '</div><div class="l">Всего установок</div></div>' +
+      '<div class="card"><div class="n">' + active30 + '</div><div class="l">Активных за 30 дней</div></div>' +
+      '<div class="card"><div class="n">' + active7 + '</div><div class="l">Активных за 7 дней</div></div>' +
+      '<div class="card"><div class="n" style="font-size:15px">' + (verTop || "—") + '</div><div class="l">По версиям (топ-5)</div></div>';
+
+    document.getElementById("rows").innerHTML = filtered.map(function (r) {
+      return '<tr><td class="id">' + shortId(r.id) + '</td>' +
+        '<td class="ver">' + (r.version || "—") + '</td>' +
+        '<td>' + (r.model || "—") + '<br><small>' + (r.android || "") + '</small></td>' +
+        '<td>' + fmt(r.first) + '</td><td>' + fmt(r.last) + '</td></tr>';
+    }).join("") || '<tr><td colspan="5">Нет данных</td></tr>';
+  }
+
+  fetch(URL, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      rows = Object.keys(data || {}).map(function (id) {
+        var v = data[id] || {};
+        return { id: id, version: v.version || "", model: v.model || "", android: v.android || "", first: v.first || 0, last: v.last || 0 };
+      });
+      render();
+    })
+    .catch(function (e) {
+      document.getElementById("status").textContent = "Не удалось прочитать статистику: " + (e && e.message ? e.message : e);
+    });
+
+  document.getElementById("q").addEventListener("input", render);
+})();
+</script>
+</body>
+</html>
