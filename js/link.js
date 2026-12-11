@@ -430,7 +430,7 @@
 
       var foot = document.createElement("p");
       foot.className = "link-card__foot";
-      foot.innerHTML = "Код показывается в приложении: <b>Настройки → Источник → Добавить по коду</b>. Он действует 10 минут.";
+      foot.innerHTML = "Код показывается в приложении: <b>Настройки → Источники → Привязать устройство к сайту</b>. Он действует 10 минут.";
       body.appendChild(foot);
 
       root.appendChild(body);
