@@ -1380,7 +1380,7 @@ body.lb-open { overflow: hidden; }
 .tg-copy .section-kicker { margin-bottom: 8px; }
 .tg-copy h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.6vw, 1.85rem); }
 .tg-copy p { margin: 0; color: var(--muted); max-width: 62ch; }
-.tg-btn { flex: none; min-width: 250px; justify-content: center; }
+.tg-btn { flex: none; width: 268px; justify-content: center; }
 
 /* -------------------------------- Форум 4PDA ------------------------------- */
 
