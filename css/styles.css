@@ -1399,7 +1399,7 @@ body.lb-open { overflow: hidden; }
   background: #fff;
   box-shadow: 0 14px 30px rgba(255, 102, 0, 0.22);
 }
-.forum-logo img { display: block; max-width: 58px; max-height: 30px; object-fit: contain; }
+.forum-logo img { display: block; width: 38px; height: 38px; object-fit: contain; }
 
 /* -------------------------------- Подвал -------------------------------- */
 
