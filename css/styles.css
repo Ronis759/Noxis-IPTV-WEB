@@ -1380,7 +1380,30 @@ body.lb-open { overflow: hidden; }
 .tg-copy .section-kicker { margin-bottom: 8px; }
 .tg-copy h2 { margin: 0 0 8px; font-size: clamp(1.3rem, 2.6vw, 1.85rem); }
 .tg-copy p { margin: 0; color: var(--muted); max-width: 62ch; }
+.tg-actions { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .tg-btn { flex: none; }
+.forum-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.forum-link:hover { color: var(--accent); }
+.forum-icon {
+  display: inline-grid;
+  place-items: center;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #ff6600;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
 
 /* -------------------------------- Подвал -------------------------------- */
 
@@ -1512,6 +1535,7 @@ body.lb-open { overflow: hidden; }
   .cta-inner .btn { width: 100%; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
   .tg-card { flex-direction: column; align-items: flex-start; text-align: left; }
+  .tg-actions { width: 100%; align-items: stretch; }
   .tg-btn { width: 100%; justify-content: center; }
   .cta-actions { width: 100%; flex-direction: column; }
   .cta-actions .btn { width: 100%; justify-content: center; }
